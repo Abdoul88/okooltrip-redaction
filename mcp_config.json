@@ -2,6 +2,10 @@
   "mcpServers": {
     "articles": {
       "serverUrl": "https://redaction.okooltrip.sn/mcp"
+    },
+    "workshop": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/scripts/workshop-server.mjs"]
     }
   }
 }

@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "okooltrip-redaction",
   "displayName": "OkoolTrip Rédaction",
-  "version": "1.0.0",
-  "description": "Rédigez, structurez et enregistrez des brouillons d'articles de voyage sur le Sénégal dans OkoolTrip via le serveur MCP officiel.",
+  "version": "1.1.0",
+  "description": "Atelier éditorial OkoolTrip (création & optimisation d'articles sur le Sénégal) avec serveur MCP, interface visuelle et agent dédié.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Rédige un brouillon d'article de guide de voyage pour OkoolTrip et enregistre-le via MCP",
+    "Ouvre l'Atelier OkoolTrip pour créer un nouvel article de guide de voyage",
     "Propose un plan SEO complet pour un article sur la Casamance puis crée le brouillon dans OkoolTrip",
-    "Relis et améliore un brouillon d'article OkoolTrip selon la ligne éditoriale Teranga"
+    "Relis et optimise un brouillon d'article OkoolTrip selon la ligne éditoriale Teranga"
   ],
   "author": {
     "name": "OkoolTrip",

@@ -7,7 +7,9 @@ Plugin Antigravity permettant de connecter le serveur MCP officiel **OkoolTrip �
 | Composant | Fichier | Rôle |
 | --- | --- | --- |
 | **Manifeste** | `plugin.json` | Métadonnées du plugin, logo et prompts suggérés |
-| **Serveur MCP** | `mcp_config.json` | Connexion Streamable HTTP vers `https://redaction.okooltrip.sn/mcp` (OAuth 2.0 + PKCE + DCR) |
+| **Serveur MCP distant** | `mcp_config.json` (`articles`) | Connexion Streamable HTTP vers `https://redaction.okooltrip.sn/mcp` (OAuth 2.0 + PKCE + DCR) |
+| **MCP App « Atelier OkoolTrip »** | `scripts/workshop-server.mjs` + `assets/workshop.html` | Bouton avec logo dans la barre latérale gauche (**Plugins**) + panneau latéral interactif pour la création et l'optimisation d'articles (Antigravity App) |
+| **Agent Workshop** | `agents/okooltrip-workshop.md` | Agent principal dédié (`okooltrip-workshop`) pour démarrer une conversation d'atelier Création & Optimisation |
 | **Règles éditoriales** | `rules/AGENTS.md` | Ligne éditoriale OkoolTrip (ton Teranga, précision terrain Sénégal, prix FCFA / `≈ €`, SEO, usage du scope `articles:draft`) |
 | **Skill `/rediger-article`** | `skills/rediger-article/SKILL.md` | Workflow complet de cadrage, plan SEO, rédaction terrain, checklist qualité et enregistrement en brouillon via MCP |
 | **Skill `/relire-article`** | `skills/relire-article/SKILL.md` | Audit éditorial et SEO d'un brouillon existant, réécriture ciblée et synchronisation MCP |
