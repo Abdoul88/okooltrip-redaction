@@ -1,46 +1,12 @@
-# Pack Brouillon MCP — `https://redaction.okooltrip.sn/mcp` (`articles:draft`)
+# Pack Brouillon MCP corrigé — `https://redaction.okooltrip.sn/mcp` (`id: 60`)
 
-Ce pack regroupe tous les champs prêts à envoyer au serveur MCP **`articles`** depuis votre session **Antigravity Desktop** ou **`agy` CLI** connectée en OAuth au plugin `okooltrip-redaction`.
-
----
-
-## 1. Métadonnées du brouillon
-
-```yaml
-title: "Vols directs Paris–Dakar et compagnies aériennes : le comparatif complet (direct ou escale)"
-slug: "vol-direct-paris-dakar-comparatif-compagnies"
-meta_title: "Vols directs Paris Dakar : compagnies & escales | OkoolTrip"
-meta_description: "Air France, Air Sénégal, Transavia ou vol avec escale : comparez durées, bagages, services et prix en FCFA/€ pour choisir votre vol Paris-Dakar."
-category: "vols"
-author: "Abdoul Doro Diallo"
-updated_at: "2026-12-22"
-status: "draft"
-tags:
-  - "vols directs Paris Dakar"
-  - "Paris Dakar vol direct"
-  - "Air France Paris Dakar"
-  - "Air Sénégal Paris Dakar"
-  - "Vol Paris Dakar Transavia"
-cover_image_filename: "vols-directs-paris-dakar-aeroport-blaise-diagne.webp"
-cover_image_alt: "Avion long-courrier en approche au-dessus de la côte atlantique et des baobabs près de Dakar au coucher du soleil"
-```
+Correctifs appliqués pour compatibilité 100 % native **Strapi + Next.js** :
+1. **Zéro `<script>`** : le comparateur est désormais en **HTML pur pré-rempli** (tableau complet des 8 compagnies immédiatement visible + 2 volets natifs `<details>` pour *2 valises* et *Haute saison* — fonctionne sans JavaScript dans React/Next.js et est 100 % indexé par Google).
+2. **Images visibles** : les 2 illustrations pointent vers des URLs HTTPS valides (à remplacer par vos URLs `https://api.okooltrip.sn/uploads/...` une fois les fichiers importés dans votre Médiathèque Strapi).
 
 ---
 
-## 2. Visuels WebP légers à téléverser dans la médiathèque (`redaction.okooltrip.sn`)
-
-1. **Couverture (`1200 × 675 px`, 66 Ko)** : `vols-directs-paris-dakar-aeroport-blaise-diagne.webp`
-   - `alt` : `Avion long-courrier en approche au-dessus de la côte atlantique et des baobabs près de Dakar au coucher du soleil`
-2. **Illustration 1 (`900 × 600 px`, 65 Ko)** : `hublot-vol-paris-dakar-cote-atlantique-senegal.webp`
-   - `alt` : `Vue depuis le hublot d'un avion sur la côte atlantique et les plages de la presqu'île du Cap-Vert à Dakar`
-3. **Illustration 2 (`900 × 600 px`, 68 Ko)** : `arrivee-aeroport-blaise-diagne-ter-dakar-senegal.webp`
-   - `alt` : `Sortie ensoleillée de l'aéroport international Blaise-Diagne à Diass avec voyageurs rejoignant les transferts privés et la gare du TER`
-
----
-
-## 3. Corps HTML simpliste (sans base64, natif `okooltrip.sn`, sommaire replié + comparateur + JSON-LD)
-
-*(Remplacez `/uploads/...` par les URLs renvoyées par votre médiathèque après upload des 2 illustrations WebP.)*
+## Corps HTML corrigé (prêt pour mise à jour du brouillon `id: 60`)
 
 ```html
 <!-- Sommaire replié par défaut -->
@@ -66,46 +32,109 @@ cover_image_alt: "Avion long-courrier en approche au-dessus de la côte atlantiq
 
 <p>Accepter une correspondance à Casablanca, Lisbonne, Madrid, Bruxelles, Barcelone ou Istanbul porte le trajet entre <strong>8 h 30 et 15 heures</strong>, mais allège souvent la facture de <strong>65 600 à 164 000 FCFA (≈ 100 à 250 €)</strong> sur un aller-retour. Encore faut-il comparer à bagages égaux : un billet affiché sans valise en soute perd vite son avantage au moment de payer. Ce comparatif — chiffré en francs CFA et en euros (parité fixe officielle : 1 € = 655,957 FCFA, arrondie à 1 € ≈ 656 FCFA) — passe en revue les compagnies, la durée porte-à-porte, les services à bord et les vrais critères pour choisir sans regret.</p>
 
-<!-- Comparateur simpliste natif -->
+<!-- Comparateur 100 % HTML pur (sans JavaScript, compatible Next.js & Strapi) -->
 <section id="comparateur" style="margin:26px 0 30px;padding:18px;border:1px solid #E7E2DA;border-radius:14px;background:#FFF9F6;">
-  <div style="font-size:16px;font-weight:700;color:#111827;margin:0 0 12px;">Comparer les compagnies Paris → Dakar (bagages inclus)</div>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:13px;">
-    <select id="ok-type" aria-label="Type de vol" style="font-size:13px;color:#111827;background:#FFFFFF;border:1px solid #E7E2DA;border-radius:8px;padding:7px 10px;">
-      <option value="all">Directs + escales</option>
-      <option value="direct">Vols directs (CDG)</option>
-      <option value="escale">Avec escale (CDG / Orly)</option>
-      <option value="province">Province &amp; Bruxelles</option>
-    </select>
-    <select id="ok-bag" aria-label="Bagages en soute" style="font-size:13px;color:#111827;background:#FFFFFF;border:1px solid #E7E2DA;border-radius:8px;padding:7px 10px;">
-      <option value="0">Cabine seule (0 valise)</option>
-      <option value="1" selected>1 valise de 23 kg</option>
-      <option value="2">2 valises de 23 kg</option>
-    </select>
-    <select id="ok-season" aria-label="Période" style="font-size:13px;color:#111827;background:#FFFFFF;border:1px solid #E7E2DA;border-radius:8px;padding:7px 10px;">
-      <option value="mid" selected>Moyenne saison (mars, mai, oct.–nov.)</option>
-      <option value="peak">Haute saison (été, Noël)</option>
-    </select>
-    <select id="ok-curr" aria-label="Devise" style="font-size:13px;color:#111827;background:#FFFFFF;border:1px solid #E7E2DA;border-radius:8px;padding:7px 10px;">
-      <option value="both" selected>FCFA + €</option>
-      <option value="fcfa">FCFA seul</option>
-      <option value="eur">Euros seuls</option>
-    </select>
-  </div>
+  <div style="font-size:16px;font-weight:700;color:#111827;margin:0 0 6px;">Comparatif des compagnies Paris → Dakar (aller-retour, 1 valise de 23 kg incluse)</div>
+  <p style="margin:0 0 14px;font-size:13px;color:#6B7280;">Moyenne saison (mars, mai, octobre–novembre hors vacances). Parité repère : 1 € ≈ 656 FCFA.</p>
+
   <div style="overflow-x:auto;border:1px solid #E7E2DA;border-radius:12px;background:#FFFFFF;">
     <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">
       <thead>
         <tr>
           <th style="background:#0F7B5F;color:#FFFFFF;font-weight:700;text-align:left;padding:10px 12px;">Compagnie</th>
-          <th style="background:#0F7B5F;color:#FFFFFF;font-weight:700;text-align:left;padding:10px 12px;">Départ &amp; escale</th>
-          <th style="background:#0F7B5F;color:#FFFFFF;font-weight:700;text-align:left;padding:10px 12px;">Durée</th>
-          <th style="background:#0F7B5F;color:#FFFFFF;font-weight:700;text-align:left;padding:10px 12px;">Bagages</th>
+          <th style="background:#0F7B5F;color:#FFFFFF;font-weight:700;text-align:left;padding:10px 12px;">Départ &amp; trajet</th>
+          <th style="background:#0F7B5F;color:#FFFFFF;font-weight:700;text-align:left;padding:10px 12px;">Durée (aller)</th>
+          <th style="background:#0F7B5F;color:#FFFFFF;font-weight:700;text-align:left;padding:10px 12px;">Bagages (Éco)</th>
           <th style="background:#0F7B5F;color:#FFFFFF;font-weight:700;text-align:right;padding:10px 12px;">Estimation A/R</th>
         </tr>
       </thead>
-      <tbody id="ok-comp-body"></tbody>
+      <tbody>
+        <tr>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;"><strong>Air France</strong></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">Paris-CDG<span style="display:block;font-size:12px;color:#6B7280;">Direct · Boeing 777</span></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">5 h 35 – 5 h 55</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">0 Light · 1 × 23 kg Standard</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;text-align:right;white-space:nowrap;"><strong>459 000 – 525 000 FCFA</strong><span style="display:block;font-size:12px;color:#6B7280;">≈ 700 – 800 €</span></td>
+        </tr>
+        <tr style="background:#FFF7EC;">
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;"><strong>Air Sénégal</strong></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">Paris-CDG<span style="display:block;font-size:12px;color:#6B7280;">Direct · ACMI B777/A330</span></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">5 h 30 – 6 h 00</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;"><strong>2 × 23 kg inclus</strong></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;text-align:right;white-space:nowrap;"><strong>525 000 – 590 000 FCFA</strong><span style="display:block;font-size:12px;color:#6B7280;">≈ 800 – 900 €</span></td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;"><strong>Royal Air Maroc</strong></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">CDG &amp; Orly<span style="display:block;font-size:12px;color:#6B7280;">1 escale · Casablanca</span></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">8 h 30 – 12 h 00</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">1 à 2 × 23 kg selon tarif</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;text-align:right;white-space:nowrap;"><strong>302 000 – 367 000 FCFA</strong><span style="display:block;font-size:12px;color:#6B7280;">≈ 460 – 560 €</span></td>
+        </tr>
+        <tr style="background:#FFF7EC;">
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;"><strong>Iberia</strong></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">Orly &amp; CDG<span style="display:block;font-size:12px;color:#6B7280;">1 escale · Madrid</span></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">9 h 00 – 13 h 00</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">0 Basic · 1 × 23 kg Optima</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;text-align:right;white-space:nowrap;"><strong>321 000 – 387 000 FCFA</strong><span style="display:block;font-size:12px;color:#6B7280;">≈ 490 – 590 €</span></td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;"><strong>TAP Air Portugal</strong></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">Orly &amp; CDG<span style="display:block;font-size:12px;color:#6B7280;">1 escale · Lisbonne</span></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">8 h 45 – 12 h 30</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">0 Discount · 1 × 23 kg Classic</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;text-align:right;white-space:nowrap;"><strong>328 000 – 394 000 FCFA</strong><span style="display:block;font-size:12px;color:#6B7280;">≈ 500 – 600 €</span></td>
+        </tr>
+        <tr style="background:#FFF7EC;">
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;"><strong>Brussels Airlines</strong></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">Via Bruxelles<span style="display:block;font-size:12px;color:#6B7280;">Direct BRU · Airbus A330</span></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">8 h 30 – 11 h 30</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">0 Light · 1 × 23 kg Classic</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;text-align:right;white-space:nowrap;"><strong>407 000 – 492 000 FCFA</strong><span style="display:block;font-size:12px;color:#6B7280;">≈ 620 – 750 €</span></td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;"><strong>Transavia France</strong></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">7 villes province<span style="display:block;font-size:12px;color:#6B7280;">Direct hiver (pas de Paris)</span></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">5 h 20 – 6 h 20</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">Soute payante (+option)</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;text-align:right;white-space:nowrap;"><strong>230 000 – 282 000 FCFA</strong><span style="display:block;font-size:12px;color:#6B7280;">≈ 350 – 430 € (hors TGV)</span></td>
+        </tr>
+        <tr style="background:#FFF7EC;">
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;"><strong>Vueling</strong></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">Paris-Orly<span style="display:block;font-size:12px;color:#6B7280;">1 escale · Barcelone</span></td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">10 h 00 – 14 h 30</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;">Cabine &amp; soute payants</td>
+          <td style="padding:10px 12px;border-top:1px solid #E7E2DA;text-align:right;white-space:nowrap;"><strong>282 000 – 341 000 FCFA</strong><span style="display:block;font-size:12px;color:#6B7280;">≈ 430 – 520 €</span></td>
+        </tr>
+      </tbody>
     </table>
   </div>
-  <div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#6B7280;">
+
+  <!-- Volet natif 2 valises (HTML pur, fonctionne sans JS) -->
+  <details style="margin-top:12px;background:#FFFFFF;border:1px solid #E7E2DA;border-radius:10px;">
+    <summary style="list-style:none;cursor:pointer;padding:10px 14px;font-size:13.5px;font-weight:700;color:#0F7B5F;display:flex;justify-content:space-between;align-items:center;">
+      <span>+ Voir les estimations avec 2 valises de 23 kg (famille / diaspora)</span>
+      <span>▼</span>
+    </summary>
+    <div style="padding:10px 14px 12px;border-top:1px solid #E7E2DA;font-size:13.5px;color:#374151;line-height:1.65;">
+      <strong>Royal Air Maroc (escale Casablanca)</strong> : ≈ 341 000 à 459 000 FCFA (≈ 520 à 700 €) ·
+      <strong>Air Sénégal direct (2 × 23 kg inclus)</strong> : ≈ 525 000 à 590 000 FCFA (≈ 800 à 900 €) ·
+      <strong>Air France Standard + 2ᵉ valise</strong> : ≈ 597 000 à 623 000 FCFA (≈ 910 à 950 €).
+    </div>
+  </details>
+
+  <!-- Volet natif haute saison (HTML pur, fonctionne sans JS) -->
+  <details style="margin-top:8px;background:#FFFFFF;border:1px solid #E7E2DA;border-radius:10px;">
+    <summary style="list-style:none;cursor:pointer;padding:10px 14px;font-size:13.5px;font-weight:700;color:#F24F1C;display:flex;justify-content:space-between;align-items:center;">
+      <span>+ Voir les estimations en haute saison (juillet–août et fêtes de décembre)</span>
+      <span>▼</span>
+    </summary>
+    <div style="padding:10px 14px 12px;border-top:1px solid #E7E2DA;font-size:13.5px;color:#374151;line-height:1.65;">
+      <strong>Escales (RAM, Iberia, TAP)</strong> : ≈ 459 000 à 558 000 FCFA (≈ 700 à 850 €) ·
+      <strong>Vols directs (Air France / Air Sénégal)</strong> : ≈ 590 000 à 722 000 FCFA (≈ 900 à 1 100 €) — réserver 4 à 6 mois à l'avance.
+    </div>
+  </details>
+
+  <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#6B7280;">
     <span>Ordres de grandeur indicatifs fin 2026 (non contractuels).</span>
     <a href="https://okooltrip.sn/vols" style="display:inline-block;background:#FD541E;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;">Voir les prix du jour →</a>
   </div>
@@ -163,7 +192,7 @@ cover_image_alt: "Avion long-courrier en approche au-dessus de la côte atlantiq
 <p>Quelle que soit la compagnie, achetez toujours vos deux tronçons sur un <strong>billet unique</strong> (même référence de dossier) pour être protégé en cas de retard, et évitez les escales de moins de <strong>1 h 30 à 2 heures</strong>.</p>
 
 <figure style="margin:24px 0;">
-  <img src="/uploads/hublot-vol-paris-dakar-cote-atlantique-senegal.webp" alt="Vue depuis le hublot d'un avion sur la côte atlantique et les plages de la presqu'île du Cap-Vert à Dakar" style="width:100%;max-width:640px;max-height:340px;object-fit:cover;border-radius:10px;display:block;" loading="lazy" />
+  <img src="https://raw.githubusercontent.com/Abdoul88/okooltrip-redaction/draft/vol-paris-dakar/drafts/vol-direct-paris-dakar-comparatif-compagnies/hublot-vol-paris-dakar-cote-atlantique-senegal.webp" alt="Vue depuis le hublot d'un avion sur la côte atlantique et les plages de la presqu'île du Cap-Vert à Dakar" style="width:100%;max-width:640px;max-height:340px;object-fit:cover;border-radius:10px;display:block;" loading="lazy" />
   <figcaption style="font-size:13px;color:#6B7280;margin-top:8px;">En approche de Dakar : moins de six heures de vol sans escale depuis Roissy-CDG.</figcaption>
 </figure>
 
@@ -176,7 +205,7 @@ cover_image_alt: "Avion long-courrier en approche au-dessus de la côte atlantiq
 <p>De nuit, en famille ou si vous rejoignez directement <strong>Saly, la Somone ou Mbour</strong> (à 35–45 minutes de Diass, plus proches que Dakar), la route reste préférable. Un taxi officiel se négocie autour de <strong>20 000 à 30 000 FCFA (≈ 30 à 46 €)</strong> selon l'horaire. Pour arriver l'esprit libre sans négocier à minuit, vous pouvez réserver une <a href="https://okooltrip.sn/navettes">navette privée AIBD OkoolTrip dès 15 000 FCFA (≈ 23 €)</a>, péages inclus et suivi de vol en direct. Retrouvez tous les détails pratiques dans notre <a href="https://okooltrip.sn/guide-voyage/vols/aeroport-international-dakar-aibd">guide de l'aéroport Blaise-Diagne</a>.</p>
 
 <figure style="margin:24px 0;">
-  <img src="/uploads/arrivee-aeroport-blaise-diagne-ter-dakar-senegal.webp" alt="Sortie ensoleillée de l'aéroport international Blaise-Diagne à Diass avec voyageurs rejoignant les transferts privés et la gare du TER" style="width:100%;max-width:640px;max-height:340px;object-fit:cover;border-radius:10px;display:block;" loading="lazy" />
+  <img src="https://raw.githubusercontent.com/Abdoul88/okooltrip-redaction/draft/vol-paris-dakar/drafts/vol-direct-paris-dakar-comparatif-compagnies/arrivee-aeroport-blaise-diagne-ter-dakar-senegal.webp" alt="Sortie ensoleillée de l'aéroport international Blaise-Diagne à Diass avec voyageurs rejoignant les transferts privés et la gare du TER" style="width:100%;max-width:640px;max-height:340px;object-fit:cover;border-radius:10px;display:block;" loading="lazy" />
   <figcaption style="font-size:13px;color:#6B7280;margin-top:8px;">À la sortie de l'AIBD (Diass) : accès direct au TER en journée ou transfert privé vers Dakar et la Petite Côte.</figcaption>
 </figure>
 
@@ -243,107 +272,4 @@ cover_image_alt: "Avion long-courrier en approche au-dessus de la côte atlantiq
     <p style="margin:10px 0 0;font-size:14.5px;">L'aéroport Blaise-Diagne se trouve à Diass, à 45 à 55 km du centre de Dakar. En journée, le TER (en service depuis le 28 septembre 2026) rejoint le centre de Dakar en environ 55 minutes dès 4 000 FCFA (environ 6 €). Pour une arrivée tardive, en famille ou vers Saly et la Petite Côte, un transfert privé réservé à l'avance démarre à 15 000 FCFA (environ 23 €).</p>
   </details>
 </div>
-
-<script>
-(function(){
-  var RATE=656,ROUTES=[
-    {name:"Air France",type:"direct",dep:"Paris-CDG",leg:"Direct · B777",dur:"5 h 45",bag:"0 Light · 1×23 kg Standard",base:{mid:640,peak:930},add:{0:0,1:110,2:290}},
-    {name:"Air Sénégal",type:"direct",dep:"Paris-CDG",leg:"Direct · ACMI",dur:"5 h 45",bag:"2×23 kg inclus",base:{mid:820,peak:1020},add:{0:0,1:0,2:0}},
-    {name:"Royal Air Maroc",type:"escale",dep:"CDG / Orly",leg:"Casablanca",dur:"9 h 30 – 12 h",bag:"1 à 2×23 kg selon tarif",base:{mid:470,peak:690},add:{0:0,1:30,2:95}},
-    {name:"Iberia",type:"escale",dep:"Orly / CDG",leg:"Madrid",dur:"9 h 30 – 13 h",bag:"0 Basic · 1×23 kg Optima",base:{mid:420,peak:640},add:{0:0,1:110,2:240}},
-    {name:"TAP Air Portugal",type:"escale",dep:"Orly / CDG",leg:"Lisbonne",dur:"9 h – 12 h 30",bag:"0 Discount · 1×23 kg",base:{mid:435,peak:660},add:{0:0,1:105,2:235}},
-    {name:"Brussels Airlines",type:"province",dep:"Via Bruxelles",leg:"Direct BRU · A330",dur:"9 h – 11 h",bag:"0 Light · 1×23 kg Classic",base:{mid:580,peak:820},add:{0:0,1:100,2:250}},
-    {name:"Transavia France",type:"province",dep:"7 villes prov.",leg:"Direct hiver (hors Paris)",dur:"5 h 20 – 6 h 20",bag:"Soute payante",base:{mid:290,peak:520},add:{0:0,1:95,2:200}},
-    {name:"Vueling",type:"escale",dep:"Paris-Orly",leg:"Barcelone",dur:"10 h 30 – 14 h 30",bag:"Soute payante",base:{mid:350,peak:570},add:{0:0,1:120,2:260}}
-  ];
-  function fmt(e,m){
-    var lE=Math.round((e*0.92)/10)*10,hE=Math.round((e*1.1)/10)*10;
-    var lF=Math.round((lE*RATE)/1000)*1000,hF=Math.round((hE*RATE)/1000)*1000;
-    var f=lF.toLocaleString("fr-FR")+" – "+hF.toLocaleString("fr-FR")+" FCFA";
-    var eu=lE.toLocaleString("fr-FR")+" – "+hE.toLocaleString("fr-FR")+" €";
-    if(m==="fcfa")return "<strong>"+f+"</strong>";
-    if(m==="eur")return "<strong>"+eu+"</strong>";
-    return "<strong>"+f+"</strong><span style='display:block;font-size:12px;color:#6B7280;'>≈ "+eu+"</span>";
-  }
-  function render(){
-    var t=document.getElementById("ok-type").value,b=+document.getElementById("ok-bag").value,s=document.getElementById("ok-season").value,c=document.getElementById("ok-curr").value;
-    var rows=ROUTES.filter(function(r){return t==="all"||r.type===t;}).map(function(r){return Object.assign({},r,{tot:r.base[s]+r.add[b]});}).sort(function(a,b){return a.tot-b.tot;});
-    document.getElementById("ok-comp-body").innerHTML=rows.map(function(r,i){
-      var bg=i%2===1?"background:#FFF7EC;":"";
-      return "<tr style='"+bg+"'><td style='padding:10px 12px;border-top:1px solid #E7E2DA;'><strong>"+r.name+"</strong></td><td style='padding:10px 12px;border-top:1px solid #E7E2DA;'>"+r.dep+"<span style='display:block;font-size:12px;color:#6B7280;'>"+r.leg+"</span></td><td style='padding:10px 12px;border-top:1px solid #E7E2DA;'>"+r.dur+"</td><td style='padding:10px 12px;border-top:1px solid #E7E2DA;'>"+r.bag+"</td><td style='padding:10px 12px;border-top:1px solid #E7E2DA;text-align:right;white-space:nowrap;'>"+fmt(r.tot,c)+"</td></tr>";
-    }).join("");
-  }
-  ["ok-type","ok-bag","ok-season","ok-curr"].forEach(function(id){document.getElementById(id).addEventListener("change",render);});
-  render();
-})();
-</script>
-```
-
----
-
-## 4. JSON-LD `FAQPage`
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Quelles compagnies proposent un vol direct Paris-Dakar sans escale ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Seules deux compagnies assurent des vols directs entre Paris et Dakar : Air France et Air Sénégal. Tous les vols sans escale décollent de Paris-Charles-de-Gaulle (CDG) et atterrissent à l'aéroport international Blaise-Diagne (AIBD / DSS). Aucun vol direct régulier ne part de Paris-Orly vers Dakar, et Corsair a quitté cette ligne en janvier 2019."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Air France ou Air Sénégal : quelle compagnie choisir pour un Paris-Dakar direct ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Air France convient mieux si vous cherchez la régularité des horaires, une flotte propre en Boeing 777, le programme Flying Blue et la protection européenne CE 261/2004 à l'aller comme au retour. Air Sénégal devient plus intéressante dès que vous voyagez avec deux valises de 23 kg incluses en économie et des dates suffisamment souples."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Existe-t-il un vol direct Paris-Dakar avec Transavia ou depuis Paris-Orly ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non. Transavia ne propose pas de liaison directe entre Paris-Orly et Dakar. La compagnie dessert Dakar sans escale uniquement depuis sept villes de province en saison : Bordeaux, Lille, Lyon, Marseille, Nantes, Nice et Toulouse. Depuis Orly, Transavia vole en direct vers Cap Skirring en saison ; pour Dakar, il faut passer par une escale."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Combien de temps dure un vol Paris-Dakar direct par rapport à un vol avec escale ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Un vol direct depuis Paris-CDG dure entre 5 h 30 et 6 h dans les airs, soit environ 10 à 11 heures porte-à-porte jusqu'au centre de Dakar. Avec une escale à Casablanca, Lisbonne, Madrid ou Bruxelles, le temps de trajet total se situe entre 8 h 30 et 13 heures, et peut monter jusqu'à 15 à 17 heures via Barcelone ou Istanbul."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quelle est la franchise bagages sur un vol Paris-Dakar selon les compagnies ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Chez Air France, le tarif Light n'inclut aucun bagage en soute, alors que les billets Standard et Flex incluent une valise de 23 kg (plus 12 kg en cabine). Air Sénégal inclut deux bagages de 23 kg en classe économique sur Paris-Dakar. Chez Transavia et Vueling, la soute est facturée en option. Vérifiez toujours la mention inscrite sur votre billet électronique."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Vol direct ou avec escale : quelle économie réelle espérer en FCFA et en euros ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "En moyenne saison, accepter une escale fait souvent économiser entre 65 600 et 164 000 FCFA (environ 100 à 250 €) sur un aller-retour. En revanche, l'écart se resserre vite si le billet avec escale n'inclut pas de valise en soute : comparez toujours le prix final une fois vos bagages ajoutés dans les deux sens."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Comment rejoindre Dakar ou Saly depuis l'aéroport AIBD après l'atterrissage ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "L'aéroport Blaise-Diagne se trouve à Diass, à 45 à 55 km du centre de Dakar. En journée, le TER (en service depuis le 28 septembre 2026) rejoint le centre de Dakar en environ 55 minutes dès 4 000 FCFA (environ 6 €). Pour une arrivée tardive, en famille ou vers Saly et la Petite Côte, un transfert privé réservé à l'avance démarre à 15 000 FCFA (environ 23 €)."
-      }
-    }
-  ]
-}
 ```
