@@ -31,7 +31,7 @@ const HISTORY_FILE_PATH = join(PLUGIN_DATA, 'workshop-history.json');
 const MCP_APP_MIME_TYPE = 'text/html;profile=mcp-app';
 const SERVER_INFO = {
   name: 'okooltrip-workshop',
-  version: '1.1.0',
+  version: '1.2.0',
 };
 const MAX_HISTORY_ITEMS = 30;
 
@@ -70,14 +70,14 @@ const TOOLS = [
     name: 'ouvrir_atelier_okooltrip',
     title: 'Atelier OkoolTrip',
     description:
-      "Ouvre l'Atelier OkoolTrip (création et optimisation d'articles de voyage sur le Sénégal) dans la barre latérale gauche ou le panneau latéral d'Antigravity App.",
+      "Ouvre l'Atelier OkoolTrip (création & optimisation NLP/SEO/GEO/E-E-A-T, analyse Firecrawl et médias image/vidéo à la demande) dans la barre latérale ou le panneau latéral d'Antigravity App.",
     inputSchema: {
       type: 'object',
       properties: {
         mode: {
           type: 'string',
-          enum: ['creation', 'optimisation'],
-          description: "Onglet initial à afficher : 'creation' ou 'optimisation'.",
+          enum: ['creation', 'optimisation', 'medias'],
+          description: "Onglet initial à afficher : 'creation', 'optimisation' ou 'medias'.",
         },
         sujet: {
           type: 'string',
@@ -113,7 +113,7 @@ const TOOLS = [
     name: 'atelier_historique',
     title: "Historique des briefs de l'Atelier OkoolTrip",
     description:
-      "Lit, enregistre ou supprime un brief de création ou d'optimisation dans le stockage persistant du plugin.",
+      "Lit, enregistre ou supprime un brief de création, d'optimisation ou de médias dans le stockage persistant du plugin.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -127,7 +127,7 @@ const TOOLS = [
           description: 'Brief à enregistrer lorsque action vaut save.',
           properties: {
             id: { type: 'string' },
-            mode: { type: 'string', enum: ['creation', 'optimisation'] },
+            mode: { type: 'string', enum: ['creation', 'optimisation', 'medias'] },
             titre: { type: 'string' },
             region: { type: 'string' },
             prompt: { type: 'string' },
@@ -183,22 +183,34 @@ function sendError(id, code, message) {
   });
 }
 
+function normalizeMode(raw) {
+  if (raw === 'optimisation' || raw === 'medias') return raw;
+  return 'creation';
+}
+
 function handleToolCall(name, args = {}) {
   if (name === 'ouvrir_atelier_okooltrip') {
-    const mode = args.mode === 'optimisation' ? 'optimisation' : 'creation';
+    const mode = normalizeMode(args.mode);
     const sujet = typeof args.sujet === 'string' ? args.sujet.trim() : '';
     const region = typeof args.region === 'string' ? args.region.trim() : '';
     const history = readHistory();
 
+    const modeLabel =
+      mode === 'optimisation'
+        ? 'Optimisation (/okooltrip-seo-nlp ou /relire-article)'
+        : mode === 'medias'
+          ? 'Médias Image & Vidéo (/medias-article)'
+          : 'Création (/okooltrip-seo-nlp ou /rediger-article)';
+
     const summaryLines = [
-      'Atelier OkoolTrip prêt (Création & Optimisation).',
-      `- Mode initial : ${mode === 'optimisation' ? 'Optimisation (/relire-article)' : 'Création (/rediger-article)'}`,
+      'Atelier OkoolTrip prêt (Création, Optimisation NLP/SEO/GEO/E-E-A-T, Firecrawl & Médias).',
+      `- Mode initial : ${modeLabel}`,
     ];
     if (sujet) summaryLines.push(`- Sujet : ${sujet}`);
     if (region) summaryLines.push(`- Région : ${region}`);
     summaryLines.push(`- Briefs sauvegardés : ${history.length}`);
     summaryLines.push(
-      'Dans Antigravity CLI, utilisez /rediger-article ou /relire-article (ou lancez `agy --agent okooltrip-workshop`).'
+      'Dans Antigravity CLI, utilisez /okooltrip-seo-nlp, /rediger-article, /relire-article ou /medias-article (ou `agy --agent okooltrip-workshop`).'
     );
 
     return {
@@ -236,7 +248,7 @@ function handleToolCall(name, args = {}) {
           : `brief-${Date.now()}`;
       const record = {
         id,
-        mode: item.mode === 'optimisation' ? 'optimisation' : 'creation',
+        mode: normalizeMode(item.mode),
         titre: String(item.titre || 'Brief OkoolTrip').slice(0, 140),
         region: String(item.region || '').slice(0, 80),
         prompt: String(item.prompt).slice(0, 12000),

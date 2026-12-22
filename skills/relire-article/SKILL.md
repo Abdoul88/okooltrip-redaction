@@ -1,36 +1,47 @@
 ---
 name: relire-article
 description: >-
-  Relit, audite et améliore un brouillon d'article OkoolTrip (clarté, SEO,
-  ancrage terrain Sénégal, prix FCFA/€, ton Teranga) et met à jour le brouillon
-  via le serveur MCP redaction.okooltrip.sn. À utiliser lorsque l'utilisateur
-  souhaite corriger, enrichir ou optimiser un article existant.
+  Audite, compare et optimise un brouillon ou article OkoolTrip existant
+  (analyse concurrentielle Firecrawl, scorecard 15 critères /75, score E-E-A-T
+  /100 avant/après, couche GEO citabilité IA, prix FCFA/€, ton Teranga) puis
+  synchronise le brouillon via redaction.okooltrip.sn. Peut générer images et
+  vidéos à la demande.
 ---
 
 # Relire et optimiser un article OkoolTrip
 
-Ce workflow permet d'auditer un texte existant (collé dans le chat, issu d'un fichier local ou récupéré depuis le serveur MCP OkoolTrip si un outil de lecture est exposé) puis de proposer une version améliorée.
+Ce workflow audite un article existant (collé, fichier local, URL publique scrapée via **Firecrawl**, ou brouillon récupéré depuis `https://redaction.okooltrip.sn/mcp`), le compare aux standards SEO/GEO/E-E-A-T et produit une version nettement supérieure.
 
-## Étape 1 — Récupération du brouillon
+## Choix du mode
 
-1. Si l'utilisateur fournit un identifiant ou un titre d'article stocké dans OkoolTrip, consulter les outils disponibles sur le serveur MCP `https://redaction.okooltrip.sn/mcp` pour charger le brouillon.
-2. Sinon, travailler à partir du texte ou du fichier fourni par l'utilisateur.
+- **Optimisation approfondie (NLP + SERP Firecrawl + 4 étapes validées)** : suivre le mode `OPTIMISATION` du skill `okooltrip-seo-nlp` (scraping Top 3 Firecrawl + données `marketing-mcp` si disponible + validation d'Abdoul à chaque étape).
+- **Optimisation directe** : suivre les 4 étapes ci-dessous.
 
-## Étape 2 — Diagnostic éditorial et SEO
+---
 
-Évaluer l'article selon cinq axes et présenter un diagnostic synthétique (points forts + améliorations prioritaires) :
+## Étape 1 — Collecte du brouillon et contexte concurrentiel
 
-1. **Intention et structure SEO** : pertinence du `H1`, qualité du chapô, clarté des `H2`/`H3`, méta-description (`140–160` caractères), présence d'une FAQ.
-2. **Précision terrain Sénégal** : cohérence géographique, temps de trajet, saisonnalité, conseils réellement exploitables sur place.
-3. **Prix et transparence** : présence systématique des montants en **FCFA** et de leur équivalent en **euros** (`≈ XX €`), signalement des données potentiellement obsolètes ou `[À vérifier]`.
-4. **Style et ton Teranga** : suppression des tournures génériques ou redondantes, phrases fluides, valorisation des acteurs locaux.
-5. **Maillage et conversion douce** : pertinence des renvois vers les offres OkoolTrip (hébergements, circuits, guides certifiés, navettes AIBD, autres guides).
+1. Charger l'article cible (via le serveur MCP `articles`, Firecrawl si URL publiée, ou texte fourni).
+2. Si **Firecrawl** est activé et demandé : analyser rapidement le Top 3 SERP sur le mot-clé cible pour repérer les angles, tableaux et FAQ manquants.
+3. Si **`marketing-mcp`** est activé : relever les requêtes/clics/positions Search Console de la page pour cibler les quick wins SEO.
+
+## Étape 2 — Diagnostic chiffré (Scorecard /75 + E-E-A-T /100 + GEO)
+
+Produire un diagnostic clair :
+1. **Scorecard sur 15 critères (`/75`)** : ton Teranga, style, intentions, structure, profondeur terrain Sénégal, intro réponse d'abord, Hn, mots-clés, richesse sémantique, transparence FCFA/€, CTA, réassurance, SEO on-page/schema, différenciation, conversion & citabilité IA.
+2. **Score E-E-A-T sur 100** (Expérience /25, Expertise /25, Autorité /25, Fiabilité /25 + modificateur thématique) + fraîcheur éditoriale.
+3. **Audit GEO & anti-contenu creux** : passages génériques/IA à supprimer (extrait → correction), paragraphes trop longs ou non extractibles, données manquantes ou à actualiser.
+4. **Plan d'action priorisé** (`P1 / P2 / P3`, impact × effort).
 
 ## Étape 3 — Réécriture ciblée
 
-Produire la version améliorée en conservant la voix et les informations validées par l'auteur, sans inventer de faits nouveaux. Lister clairement les changements clés effectués.
+Produire la version optimisée en conservant les faits validés de l'auteur (sans jamais inventer de chiffre ni d'expérience) :
+- Intro réponse d'abord, paragraphes 2–4 phrases extractibles, blocs autonomes sous chaque H2 ;
+- Prix vérifiés en **FCFA (`≈ €`)**, au moins un tableau comparatif, FAQ (≥ 5 questions) + JSON-LD `FAQPage` ;
+- Tableau **avant / après** sur la scorecard `/75` et le score **E-E-A-T /100**, + liste des changements majeurs et placeholders `[À COMPLÉTER]`.
 
-## Étape 4 — Synchronisation avec le serveur MCP
+## Étape 4 — Synchronisation MCP et médias à la demande
 
-- Demander confirmation avant d'écraser un brouillon existant (sauf si l'utilisateur a déjà demandé la mise à jour directe).
-- Si le serveur MCP expose un outil de mise à jour ou de création de brouillon, enregistrer la version révisée en respectant le schéma attendu et retourner le statut de l'opération.
+- Demander confirmation avant d'écraser un brouillon existant (sauf demande explicite).
+- Mettre à jour le brouillon via le serveur MCP **`articles`** (`https://redaction.okooltrip.sn/mcp`, scope `articles:draft`).
+- **À la demande uniquement** : proposer de générer ou renouveler les visuels/vidéo via `/medias-article`.

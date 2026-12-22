@@ -1,59 +1,53 @@
 ---
 name: rediger-article
 description: >-
-  Rédige un article complet pour le Guide de Voyage OkoolTrip (plan SEO,
-  contenu terrain sur le Sénégal, métadonnées, FAQ) puis enregistre le brouillon
-  via le serveur MCP redaction.okooltrip.sn. À utiliser lorsque l'utilisateur
-  demande de créer, rédiger ou préparer un nouvel article OkoolTrip.
+  Rédige un article complet pour le Guide de Voyage OkoolTrip (SEO, couche GEO
+  citabilité IA, grille E-E-A-T /100, analyse concurrentielle Firecrawl, données
+  marketing-mcp si dispo, prix FCFA/€) puis enregistre le brouillon via le
+  serveur MCP redaction.okooltrip.sn. Peut aussi déclencher des images/vidéos à
+  la demande.
 ---
 
 # Rédiger un article de voyage OkoolTrip
 
-Ce workflow guide la création d'un article prêt à être relu dans le back-office éditorial OkoolTrip, du cadrage jusqu'à l'enregistrement du brouillon via MCP.
+Ce workflow crée un article prêt à être relu dans le back-office éditorial OkoolTrip, avec choix entre la **méthode complète NLP + SEO + GEO + E-E-A-T en 4 étapes validées** et le **mode express**.
 
-## Étape 1 — Cadrage éditorial
+## Choix du mode
 
-Si le sujet fourni par l'utilisateur est large ou incomplet, clarifier brièvement (ou proposer une hypothèse explicite) :
+- **Mode complet NLP + SEO + GEO + E-E-A-T** *(recommandé pour les articles piliers et requêtes concurrentielles)* : appliquer intégralement le workflow en 4 étapes validées du skill `okooltrip-seo-nlp` (collecte SERP/Top 3 avec **Firecrawl**, données GSC/Ads via **`marketing-mcp`** si disponible, analyse NLP, cadrage 2B, brief 14 sections, rédaction finale, score E-E-A-T /100 et brouillon MCP).
+- **Mode express** *(création rapide sans pause entre étapes)* : suivre les 5 étapes ci-dessous.
 
-1. **Sujet et intention de recherche** : guide destination, budget, saisonnalité (« quand partir »), hébergement, gastronomie, transport ou actualité locale.
-2. **Public prioritaire** : voyageurs internationaux, diaspora, familles, voyageurs résidents.
-3. **Zone géographique et période** : région(s) du Sénégal concernées et saison visée.
-4. **Objectif de conversion doux** : lien naturel vers un type de service OkoolTrip pertinent (hébergement, circuit, guide certifié, navette AIBD, *Trip Designer*).
+---
 
-## Étape 2 — Plan SEO et métadonnées
+## Étape 1 — Cadrage éditorial et collecte rapide (Firecrawl / `marketing-mcp`)
 
-Construire avant la rédaction :
+1. Clarifier (ou proposer une hypothèse explicite) : sujet et intention de recherche, région(s) du Sénégal, saison, public cible (voyageurs internationaux, diaspora, familles, résidents), service OkoolTrip à relier.
+2. Si **Firecrawl** est actif et demandé : récupérer la SERP et la structure (`H1`/`H2`/`FAQ`/prix) des 2–3 meilleurs concurrents pour identifier les manques à combler.
+3. Si **`marketing-mcp`** est actif : vérifier les requêtes et performances existantes (Search Console / Bing / Ads) sans jamais inventer de volume absent.
 
-- **Titre H1** orienté bénéfice concret et intention de recherche (éviter les titres vagues).
-- **Méta-title** (`50–60` caractères) et **méta-description** (`140–160` caractères).
-- **Slug URL** court, en minuscules sans accents ni mots vides (ex. `casamance-guide-voyage-itineraire`).
-- **Arborescence `H2` / `H3`** logique, couvrant les questions clés : où aller, quand y aller, comment s'y rendre, budget, bonnes pratiques terrain, FAQ.
+## Étape 2 — Plan SEO + GEO et métadonnées
 
-Si l'utilisateur demande d'abord un plan ou si le sujet comporte des choix d'angle importants, valider le plan avant de rédiger tout l'article.
+Préparer avant la rédaction :
+- **Méta-titre** (`≤ 60` car.) et **méta-description** (`140–160` car., nombre de caractères affiché).
+- **Slug URL** propre (minuscules, tirets, sans accents).
+- **Arborescence `H1` / `H2` / `H3`** + **fan-out GEO** (questions et sous-questions réellement posées aux assistants IA).
 
-## Étape 3 — Rédaction terrain (ligne OkoolTrip)
+## Étape 3 — Rédaction terrain (ligne OkoolTrip + citabilité IA)
 
-Rédiger l'article en français soigné en appliquant ces principes :
+Rédiger en français soigné :
+- **Introduction réponse d'abord** : réponse directe dans les 2–3 premières phrases.
+- **Paragraphes extractibles (GEO)** : 2 à 4 phrases, 1 idée clé en tête, compréhensibles cités seuls ; blocs autonomes sous chaque H2.
+- **Ancrage terrain Sénégal** : quartiers, distances réelles depuis Dakar/AIBD, saison sèche (nov.–mai) vs hivernage (juin–oct.), valorisation des acteurs locaux (esprit Teranga).
+- **Transparence tarifaire** : prix en **FCFA** avec équivalent en **euros (`≈ XX €`)**.
+- **Au moins un tableau comparatif** (budget, météo, gammes d'hébergement ou trajets) + **FAQ de 5 questions** (réponses directes 40–60 mots) + bloc **JSON-LD `FAQPage`**.
+- **Zéro cliché ni remplissage IA** ; toute donnée non vérifiée est balisée `[À COMPLÉTER : ...]`.
 
-- **Ouverture utile** : répondre dès le premier paragraphe à la question principale du lecteur, avec un résumé rapide si l'article est long.
-- **Détails concrets du Sénégal** : quartiers, distances et temps de trajet réels depuis Dakar ou l'AIBD, saison sèche vs hivernage, conseils de transport local et respect des usages locaux.
-- **Prix lisibles** : exprimer chaque budget en **FCFA** avec l'équivalent en **euros** (`≈ XX €`).
-- **Mise en forme scannable** : paragraphes courts, sous-titres informatifs, tableaux comparatifs (ex. gammes d'hébergement ou météo par mois) et encadrés « Conseil OkoolTrip ».
-- **FAQ finale** : 3 à 5 questions fréquentes avec réponses directes (2 à 4 phrases chacune).
-- **Appel à l'action mesuré** : proposer une piste utile vers OkoolTrip (guide local certifié, hébergement, circuit ou navette) cohérente avec le sujet.
+## Étape 4 — Contrôle qualité et score E-E-A-T /100
 
-## Étape 4 — Contrôle qualité
+Vérifier la checklist dans [references/checklist-editorial.md](references/checklist-editorial.md) et calculer le **score E-E-A-T sur 100** (Expérience /25, Expertise /25, Autorité /25, Fiabilité /25 + modificateur thématique, sans jamais inventer de preuve).
 
-Avant d'envoyer le brouillon, passer en revue la checklist dans [references/checklist-editorial.md](references/checklist-editorial.md) et corriger tout point faible (notamment les formulations génériques, l'absence de conversion FCFA/€ ou les informations non sourcées à marquer `[À vérifier]`).
+## Étape 5 — Enregistrement du brouillon MCP et médias à la demande
 
-## Étape 5 — Enregistrement du brouillon via MCP
-
-1. Inspecter les outils disponibles sur le serveur MCP OkoolTrip (`https://redaction.okooltrip.sn/mcp`) afin de respecter exactement les champs attendus (titre, contenu Markdown/HTML, résumé/extrait, slug, catégorie, tags, métadonnées SEO, etc.).
-2. Si un outil de lecture ou de recherche existe, vérifier si un brouillon proche existe déjà afin d'éviter un doublon.
-3. Enregistrer l'article en **brouillon** via l'outil MCP approprié.
-4. Restituer à l'utilisateur :
-   - le récapitulatif du brouillon (titre, slug, méta-description, nombre de mots) ;
-   - la confirmation retournée par le serveur MCP (identifiant ou lien du brouillon si fourni) ;
-   - les éventuels points `[À vérifier]` à confirmer avant publication.
-
-Si le serveur MCP n'est pas encore authentifié, indiquer à l'utilisateur de terminer la connexion OAuth dans **Plugins > Installed > OkoolTrip Rédaction**, puis proposer d'enregistrer le brouillon dès la reconnexion.
+1. Inspecter les outils du serveur MCP **`articles`** (`https://redaction.okooltrip.sn/mcp`), vérifier l'absence de doublon si un outil de recherche existe, puis enregistrer l'article en **brouillon** (`articles:draft`).
+2. Restituer le récapitulatif (méta, slug, nombre de mots, score E-E-A-T /100, statut/ID MCP, liste des `[À COMPLÉTER]`).
+3. **À la demande uniquement** : proposer de générer les visuels (couverture, illustrations, capsule vidéo courte) via le skill `/medias-article`.

@@ -1,60 +1,38 @@
-# OkoolTrip Rédaction
+# OkoolTrip Rédaction (`v1.2.0`)
 
-Plugin Antigravity permettant de connecter le serveur MCP officiel **OkoolTrip — rédaction d'articles** (`https://redaction.okooltrip.sn/mcp`) et d'accompagner la rédaction, la relecture et l'enregistrement de brouillons pour le [Guide de Voyage OkoolTrip](https://okooltrip.sn/guide-voyage).
+Plugin Antigravity complet pour le [Guide de Voyage OkoolTrip](https://okooltrip.sn/guide-voyage) :
+
+- **Méthode NLP + SEO + GEO + E-E-A-T /100 en 4 étapes validées** (Création & Optimisation)
+- **Analyse concurrentielle Firecrawl** (SERP Top 3, scraping structure Hn/FAQ/prix, mapping interne)
+- **Synergie `marketing-mcp`** (Google Search Console, Google Ads, Bing Webmaster Tools si installé)
+- **Génération d'images et de vidéos courtes à la demande** (couverture 16:9, illustrations, Reels/Shorts 9:16 via `generate_image` et `gemini-api`/Veo)
+- **Atelier visuel « Atelier OkoolTrip »** (bouton avec logo dans la barre latérale gauche + panneau latéral)
+- **Connexion directe OAuth 2.0 au serveur MCP `https://redaction.okooltrip.sn/mcp`** (brouillons `articles:draft`)
 
 ## Contenu du plugin
 
 | Composant | Fichier | Rôle |
 | --- | --- | --- |
-| **Manifeste** | `plugin.json` | Métadonnées du plugin, logo et prompts suggérés |
-| **Serveur MCP distant** | `mcp_config.json` (`articles`) | Connexion Streamable HTTP vers `https://redaction.okooltrip.sn/mcp` (OAuth 2.0 + PKCE + DCR) |
-| **MCP App « Atelier OkoolTrip »** | `scripts/workshop-server.mjs` + `assets/workshop.html` | Bouton avec logo dans la barre latérale gauche (**Plugins**) + panneau latéral interactif pour la création et l'optimisation d'articles (Antigravity App) |
-| **Agent Workshop** | `agents/okooltrip-workshop.md` | Agent principal dédié (`okooltrip-workshop`) pour démarrer une conversation d'atelier Création & Optimisation |
-| **Règles éditoriales** | `rules/AGENTS.md` | Ligne éditoriale OkoolTrip (ton Teranga, précision terrain Sénégal, prix FCFA / `≈ €`, SEO, usage du scope `articles:draft`) |
-| **Skill `/rediger-article`** | `skills/rediger-article/SKILL.md` | Workflow complet de cadrage, plan SEO, rédaction terrain, checklist qualité et enregistrement en brouillon via MCP |
-| **Skill `/relire-article`** | `skills/relire-article/SKILL.md` | Audit éditorial et SEO d'un brouillon existant, réécriture ciblée et synchronisation MCP |
+| **Manifeste & Logo** | `plugin.json`, `assets/logo.svg` | Métadonnées du plugin, icône barre latérale et prompts suggérés |
+| **Serveur MCP distant (`articles`)** | `mcp_config.json` | Connexion Streamable HTTP vers `https://redaction.okooltrip.sn/mcp` (OAuth 2.0 + PKCE + DCR, scope `articles:draft`) |
+| **MCP App « Atelier OkoolTrip » (`workshop`)** | `scripts/workshop-server.mjs`, `assets/workshop.html` | Bouton avec logo dans la barre latérale gauche (**Plugins**) + panneau latéral 3 onglets (**Création**, **Optimisation**, **Médias**) avec historique local des briefs |
+| **Agent Workshop** | `agents/okooltrip-workshop.md` | Agent principal dédié (`okooltrip-workshop`) pour mener les sessions Création, Optimisation & Médias |
+| **Règles éditoriales** | `rules/AGENTS.md` | Ligne Teranga, terrain Sénégal, prix FCFA / `≈ €`, couche GEO, E-E-A-T /100, zéro contenu IA creux |
+| **Skill `/okooltrip-seo-nlp`** | `skills/okooltrip-seo-nlp/SKILL.md` + `references/` | Méthode complète NLP + SEO + GEO + E-E-A-T /100 en 4 étapes validées (Firecrawl + `marketing-mcp` + brouillon MCP) |
+| **Skill `/rediger-article`** | `skills/rediger-article/SKILL.md` | Création complète ou express + checklist SEO/GEO/E-E-A-T + brouillon MCP |
+| **Skill `/relire-article`** | `skills/relire-article/SKILL.md` | Audit chiffré (`/75` + E-E-A-T `/100`), réécriture GEO/Teranga et synchronisation MCP |
+| **Skill `/medias-article`** | `skills/medias-article/SKILL.md` | Génération d'images (`generate_image`, noms SEO + `alt`) et de vidéos courtes (storyboard + `gemini-api`/Veo) à la demande |
 
-## Installation
-
-### Depuis GitHub (Antigravity CLI)
+## Installation / Mise à jour
 
 ```bash
+agy plugin uninstall okooltrip-redaction
 agy plugin install https://github.com/Abdoul88/okooltrip-redaction
 ```
 
-### Depuis un dossier local
-
-```bash
-agy plugin install ./okooltrip-redaction
-```
-
-Vous pouvez aussi copier le dossier `okooltrip-redaction/` dans :
-
-- `.agents/plugins/` (au niveau d'un projet) ;
-- `~/.gemini/config/plugins/` (au niveau global sur votre poste).
-
 ## Authentification OAuth 2.0
 
-Le serveur `https://redaction.okooltrip.sn/mcp` expose les métadonnées OAuth 2.0 (`/.well-known/oauth-protected-resource/mcp` et `/.well-known/oauth-authorization-server`) avec :
-
-- **Flux** : Authorization Code + PKCE (`S256`) et Refresh Token
-- **Dynamic Client Registration (RFC 7591)** : `https://redaction.okooltrip.sn/register`
-- **Scope** : `articles:draft`
-
-Lors de la première utilisation dans Antigravity (**Plugins > Installed > OkoolTrip Rédaction**), le navigateur s'ouvre automatiquement pour autoriser la connexion.
-
-> **Note pour l'administrateur du serveur MCP** : si `https://redaction.okooltrip.sn/register` applique une liste blanche de `redirect_uris`, autorisez les deux URL de callback Antigravity :
->
-> - `https://antigravity.google/oauth-callback` (Antigravity App, CLI et IDE)
-> - `https://antigravity.google.com/oauth/callback` (Antigravity Remote Agents)
-
-## Exemples d'utilisation
-
-- `/rediger-article` — lancer la rédaction complète d'un nouvel article (plan SEO, contenu terrain, FAQ et enregistrement en brouillon).
-- `/relire-article` — auditer et améliorer un brouillon existant selon la ligne éditoriale OkoolTrip.
-- Prompts directs :
-  - *« Rédige un brouillon d'article sur les meilleures plages de la Petite Côte et enregistre-le dans OkoolTrip »*
-  - *« Propose un plan SEO pour un guide sur le Sine-Saloum en janvier puis crée le brouillon »*
+Le serveur `https://redaction.okooltrip.sn/mcp` expose OAuth 2.0 + PKCE (`S256`) + Dynamic Client Registration (`https://redaction.okooltrip.sn/register`) avec le scope `articles:draft`. Connectez-vous dans **Plugins > Installed > OkoolTrip Rédaction** (ou `/plugin` dans `agy`).
 
 ## Validation locale
 

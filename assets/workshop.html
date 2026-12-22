@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atelier OkoolTrip — Création & Optimisation</title>
+  <title>Atelier OkoolTrip — Création, Optimisation & Médias</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -18,6 +18,8 @@
       --primary-soft: rgba(15, 118, 110, 0.11);
       --accent: #d97706;
       --accent-soft: rgba(217, 119, 6, 0.12);
+      --purple: #6d28d9;
+      --purple-soft: rgba(109, 40, 217, 0.12);
       --danger: #dc2626;
       --radius: 12px;
       --shadow: 0 1px 2px rgba(16, 36, 30, 0.06);
@@ -37,6 +39,8 @@
         --primary-soft: rgba(20, 184, 166, 0.16);
         --accent: #fbbf24;
         --accent-soft: rgba(251, 191, 36, 0.14);
+        --purple: #a78bfa;
+        --purple-soft: rgba(167, 139, 250, 0.16);
         --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
       }
     }
@@ -53,6 +57,8 @@
       --primary-soft: rgba(20, 184, 166, 0.16);
       --accent: #fbbf24;
       --accent-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
@@ -68,7 +74,7 @@
     }
 
     .app {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 18px 20px 28px;
       display: flex;
@@ -127,13 +133,12 @@
       white-space: nowrap;
     }
 
-    .pill.warn {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .pill.warn { background: var(--accent-soft); color: var(--accent); }
+    .pill.media { background: var(--purple-soft); color: var(--purple); }
 
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       background: var(--surface);
       padding: 6px;
@@ -161,15 +166,13 @@
 
     .layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.9fr);
+      grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.85fr);
       gap: 16px;
       align-items: start;
     }
 
-    @media (max-width: 820px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -256,12 +259,12 @@
 
     textarea {
       resize: vertical;
-      min-height: 82px;
+      min-height: 76px;
     }
 
     .checks {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 8px;
     }
 
@@ -282,10 +285,34 @@
       margin: 0;
     }
 
+    .method-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .method-bar label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .method-bar select {
+      width: auto;
+      min-width: 260px;
+      background: var(--surface);
+    }
+
     .prompt-box {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12.5px;
-      min-height: 150px;
+      min-height: 165px;
       background: var(--surface-subtle);
       white-space: pre-wrap;
     }
@@ -309,35 +336,11 @@
       transition: opacity 0.15s, background 0.15s, border-color 0.15s;
     }
 
-    .btn:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .btn-accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(217, 119, 6, 0.35);
-    }
-
-    .btn-secondary {
-      background: var(--surface-subtle);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      border-color: var(--primary);
-    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(217, 119, 6, 0.35); }
+    .btn-secondary { background: var(--surface-subtle); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--primary); }
 
     .hint {
       font-size: 12px;
@@ -355,11 +358,7 @@
       min-height: 18px;
     }
 
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .history-list { display: flex; flex-direction: column; gap: 8px; }
 
     .history-item {
       border: 1px solid var(--border);
@@ -386,19 +385,8 @@
       white-space: nowrap;
     }
 
-    .history-meta {
-      font-size: 11.5px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .history-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 3px;
-    }
+    .history-meta { font-size: 11.5px; color: var(--muted); }
+    .history-actions { display: flex; gap: 6px; margin-top: 3px; }
 
     .mini-btn {
       font-size: 11.5px;
@@ -410,22 +398,10 @@
       cursor: pointer;
     }
 
-    .mini-btn:hover {
-      border-color: var(--primary);
-    }
+    .mini-btn:hover { border-color: var(--primary); }
+    .mini-btn.del:hover { border-color: var(--danger); color: var(--danger); }
 
-    .mini-btn.del:hover {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-
-    .empty {
-      font-size: 12.5px;
-      color: var(--muted);
-      text-align: center;
-      padding: 18px 8px;
-    }
-
+    .empty { font-size: 12.5px; color: var(--muted); text-align: center; padding: 18px 8px; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -454,7 +430,7 @@
         </svg>
         <div>
           <h1>Atelier OkoolTrip</h1>
-          <p>Workshop éditorial Sénégal — Création &amp; Optimisation via MCP</p>
+          <p>Workshop NLP + SEO + GEO + E-E-A-T · Firecrawl · Images &amp; Vidéos · MCP</p>
         </div>
       </div>
       <span id="surface-pill" class="pill">Mode Atelier</span>
@@ -467,14 +443,26 @@
       <button id="tab-optimisation" class="tab-btn" role="tab" aria-selected="false" type="button">
         Optimisation d'article
       </button>
+      <button id="tab-medias" class="tab-btn" role="tab" aria-selected="false" type="button">
+        Médias (Image &amp; Vidéo)
+      </button>
     </nav>
 
     <div class="layout">
       <main class="card">
+        <!-- BARRE METHODE (Création & Optimisation) -->
+        <div id="method-bar" class="method-bar">
+          <label for="workflow-mode">Méthode éditoriale</label>
+          <select id="workflow-mode">
+            <option value="nlp4">Méthode complète NLP + SEO + GEO + E-E-A-T (4 étapes validées)</option>
+            <option value="express">Mode Express (rédaction / optimisation directe)</option>
+          </select>
+        </div>
+
         <!-- CREATION -->
         <section id="panel-creation">
           <div class="field" style="margin-bottom:12px;">
-            <label>Modèles rapides</label>
+            <label>Modèles rapides Sénégal</label>
             <div class="presets">
               <button type="button" class="preset-chip" data-preset="destination">Guide destination</button>
               <button type="button" class="preset-chip" data-preset="saison">Quand partir (mois)</button>
@@ -494,7 +482,7 @@
               <label for="c-region">Région du Sénégal</label>
               <select id="c-region">
                 <option value="Tout le Sénégal">Tout le Sénégal</option>
-                <option value="Dakar">Dakar &amp; Gorée</option>
+                <option value="Dakar & Gorée">Dakar &amp; Gorée</option>
                 <option value="Petite Côte (Saly, Somone, Mbour)">Petite Côte (Saly, Somone, Mbour)</option>
                 <option value="Lac Rose (Lac Retba)">Lac Rose (Lac Retba)</option>
                 <option value="Delta du Sine-Saloum">Delta du Sine-Saloum</option>
@@ -531,14 +519,14 @@
             </div>
             <div class="field">
               <label for="c-saison">Période / Saison</label>
-              <input id="c-saison" type="text" placeholder="Ex. Saison sèche (nov.–mai), février, toute l'année…" />
+              <input id="c-saison" type="text" placeholder="Ex. Saison sèche (nov.–mai), mars, toute l'année…" />
             </div>
           </div>
 
           <div class="grid-2" style="margin-bottom:12px;">
             <div class="field">
               <label for="c-keyword">Mot-clé SEO principal</label>
-              <input id="c-keyword" type="text" placeholder="Ex. voyage casamance itinéraire budget" />
+              <input id="c-keyword" type="text" placeholder="Ex. que faire en casamance" />
             </div>
             <div class="field">
               <label for="c-cta">Service OkoolTrip à relier</label>
@@ -552,6 +540,21 @@
             </div>
           </div>
 
+          <div class="field" style="margin-bottom:12px;">
+            <label>Modules activés (Firecrawl, `marketing-mcp`, GEO, E-E-A-T, Médias)</label>
+            <div class="checks">
+              <label class="check-item"><input type="checkbox" id="opt-firecrawl" checked /> Analyse SERP Top 3 Firecrawl</label>
+              <label class="check-item"><input type="checkbox" id="opt-marketing" checked /> Données GSC / Ads (marketing-mcp)</label>
+              <label class="check-item"><input type="checkbox" id="opt-geo" checked /> Couche GEO + E-E-A-T /100</label>
+              <label class="check-item"><input type="checkbox" id="opt-medias" /> Générer images / vidéo en fin</label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:12px;">
+            <label for="c-urls">URLs concurrentes pour Firecrawl (optionnel — laisser vide pour recherche SERP auto)</label>
+            <input id="c-urls" type="text" placeholder="Ex. https://site1.fr/..., https://site2.fr/..." />
+          </div>
+
           <div class="field">
             <label for="c-notes">Notes terrain, angles ou consignes spécifiques</label>
             <textarea id="c-notes" placeholder="Ex. Mentionner la liaison maritime Aline Sitoé Diatta, les campements villageois, fourchettes FCFA / €…"></textarea>
@@ -563,32 +566,96 @@
           <div class="field" style="margin-bottom:12px;">
             <label>Profils d'optimisation rapides</label>
             <div class="presets">
-              <button type="button" class="preset-chip" data-opt="seo">Audit SEO complet</button>
-              <button type="button" class="preset-chip" data-opt="teranga">Ton Teranga &amp; anti-IA</button>
+              <button type="button" class="preset-chip" data-opt="seo">Audit SEO + Firecrawl</button>
+              <button type="button" class="preset-chip" data-opt="geo">GEO + E-E-A-T /100</button>
+              <button type="button" class="preset-chip" data-opt="teranga">Ton Teranga anti-IA</button>
               <button type="button" class="preset-chip" data-opt="prix">Prix FCFA/€ + FAQ</button>
             </div>
           </div>
 
           <div class="field" style="margin-bottom:12px;">
-            <label for="o-ref">Titre, slug, identifiant MCP ou texte du brouillon à optimiser</label>
-            <textarea id="o-ref" placeholder="Indiquez le titre/slug du brouillon présent sur redaction.okooltrip.sn ou collez directement votre texte ici…"></textarea>
+            <label for="o-ref">URL, titre, slug MCP ou texte du brouillon OkoolTrip à optimiser</label>
+            <textarea id="o-ref" placeholder="Indiquez l'URL, le titre/slug du brouillon sur redaction.okooltrip.sn ou collez directement votre texte ici…"></textarea>
           </div>
 
           <div class="field" style="margin-bottom:12px;">
-            <label>Axes d'amélioration prioritaires</label>
+            <label for="o-keyword">Mot-clé cible &amp; URLs concurrentes Firecrawl (optionnel)</label>
+            <input id="o-keyword" type="text" placeholder="Ex. prix hôtel dakar · (laisser les URLs vides pour recherche Top 3 Firecrawl auto)" />
+          </div>
+
+          <div class="field" style="margin-bottom:12px;">
+            <label>Axes d'optimisation prioritaires</label>
             <div class="checks">
-              <label class="check-item"><input type="checkbox" class="o-check" value="Structure SEO (H1, H2/H3, méta-description 140-160 car.)" checked /> SEO &amp; méta-description</label>
-              <label class="check-item"><input type="checkbox" class="o-check" value="Ancrage terrain Sénégal (trajets, quartiers, saisons)" checked /> Ancrage terrain Sénégal</label>
+              <label class="check-item"><input type="checkbox" class="o-check" value="Analyse SERP Top 3 via Firecrawl" checked /> Analyse Top 3 Firecrawl</label>
+              <label class="check-item"><input type="checkbox" class="o-check" value="Données réelles GSC / Ads via marketing-mcp (si disponible)" checked /> Données marketing-mcp</label>
+              <label class="check-item"><input type="checkbox" class="o-check" value="Scorecard 15 critères (/75) + Score E-E-A-T (/100) avant/après" checked /> Scorecard /75 + E-E-A-T /100</label>
+              <label class="check-item"><input type="checkbox" class="o-check" value="Couche GEO (intro réponse d'abord, blocs autonomes, FAQ JSON-LD)" checked /> Couche GEO + FAQ JSON-LD</label>
               <label class="check-item"><input type="checkbox" class="o-check" value="Prix systématiques en FCFA + équivalent en euros (≈ €)" checked /> Prix FCFA / ≈ €</label>
-              <label class="check-item"><input type="checkbox" class="o-check" value="Ton Teranga naturel, suppression des clichés et tics IA" checked /> Ton Teranga anti-IA</label>
-              <label class="check-item"><input type="checkbox" class="o-check" value="Ajout d'une FAQ pratique (3 à 5 questions)" checked /> FAQ pratique</label>
-              <label class="check-item"><input type="checkbox" class="o-check" value="Maillage interne naturel vers OkoolTrip" /> Maillage OkoolTrip</label>
+              <label class="check-item"><input type="checkbox" class="o-check" value="Ton Teranga naturel, suppression des passages IA creux" checked /> Ton Teranga anti-IA</label>
             </div>
           </div>
 
           <div class="field">
             <label for="o-notes">Consignes complémentaires</label>
-            <textarea id="o-notes" placeholder="Ex. Garder le plan actuel mais raccourcir l'introduction et ajouter un tableau comparatif des quartiers…"></textarea>
+            <textarea id="o-notes" placeholder="Ex. Conserver les données validées, renforcer la section budget et générer de nouvelles illustrations à la fin…"></textarea>
+          </div>
+        </section>
+
+        <!-- MEDIAS (IMAGE & VIDEO) -->
+        <section id="panel-medias" class="hidden">
+          <div class="field" style="margin-bottom:12px;">
+            <label>Packs médias rapides</label>
+            <div class="presets">
+              <button type="button" class="preset-chip" data-media="cover">Couverture 16:9 + 2 illustrations</button>
+              <button type="button" class="preset-chip" data-media="reel">Capsule vidéo Reel / Short 9:16</button>
+              <button type="button" class="preset-chip" data-media="pack">Pack complet Article + Social + Vidéo</button>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:12px;">
+            <label for="m-sujet">Article ou scène sénégalaise à illustrer</label>
+            <input id="m-sujet" type="text" placeholder="Ex. Coucher de soleil en pirogue dans les bolongs du Sine-Saloum" />
+          </div>
+
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="field">
+              <label for="m-region">Région / décor</label>
+              <select id="m-region">
+                <option value="Casamance">Casamance (bolongs, palmeraies, plages)</option>
+                <option value="Dakar & Gorée">Dakar &amp; Île de Gorée</option>
+                <option value="Lac Rose (Lac Retba)">Lac Rose (Lac Retba)</option>
+                <option value="Delta du Sine-Saloum">Delta du Sine-Saloum (mangroves, pirogues)</option>
+                <option value="Saint-Louis">Saint-Louis (architecture coloniale, fleuve)</option>
+                <option value="Petite Côte (Saly, Somone)">Petite Côte (lagune de la Somone, plages)</option>
+                <option value="Désert de Lompoul">Désert de Lompoul (dunes ocres)</option>
+                <option value="Kédougou & Pays Bassari">Kédougou (cascades de Dindefelo, collines)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-style">Direction artistique</label>
+              <select id="m-style">
+                <option value="Photographie éditoriale naturelle et chaleureuse (lumière dorée)">Photo éditoriale naturelle (lumière dorée)</option>
+                <option value="Reportage voyage authentique de jour">Reportage voyage authentique</option>
+                <option value="Illustration éditoriale moderne et lumineuse">Illustration éditoriale moderne</option>
+                <option value="Style cinématique immersif pour vidéo courte">Cinématique immersif (vidéo)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:12px;">
+            <label>Livrables médias à générer à la demande</label>
+            <div class="checks">
+              <label class="check-item"><input type="checkbox" class="m-check" value="Image de couverture d'article (16:9) via generate_image" checked /> Image couverture (16:9)</label>
+              <label class="check-item"><input type="checkbox" class="m-check" value="2 illustrations de sections (4:3) via generate_image" checked /> Illustrations sections (4:3)</label>
+              <label class="check-item"><input type="checkbox" class="m-check" value="Visuel social vertical ou carré (9:16 / 1:1)" /> Visuel social (9:16 / 1:1)</label>
+              <label class="check-item"><input type="checkbox" class="m-check" value="Vidéo courte Reel/Short (9:16, 10-15 s) : storyboard + voix-off FR + génération via gemini-api/Veo si connecté" checked /> Vidéo Reel/Short (9:16 · Veo)</label>
+              <label class="check-item"><input type="checkbox" class="m-check" value="Vidéo teaser article (16:9, 8-12 s) : storyboard + génération via gemini-api/Veo si connecté" /> Vidéo teaser article (16:9)</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="m-notes">Détails visuels, ambiance ou message clé</label>
+            <textarea id="m-notes" placeholder="Ex. Sans texte incrusté sur l'image, mettre en valeur la Teranga, nommer les fichiers SEO et fournir les balises alt…"></textarea>
           </div>
         </section>
 
@@ -643,10 +710,14 @@
 
       const els = {
         surfacePill: document.getElementById('surface-pill'),
+        methodBar: document.getElementById('method-bar'),
+        workflowMode: document.getElementById('workflow-mode'),
         tabCreation: document.getElementById('tab-creation'),
         tabOptimisation: document.getElementById('tab-optimisation'),
+        tabMedias: document.getElementById('tab-medias'),
         panelCreation: document.getElementById('panel-creation'),
         panelOptimisation: document.getElementById('panel-optimisation'),
+        panelMedias: document.getElementById('panel-medias'),
         cSujet: document.getElementById('c-sujet'),
         cRegion: document.getElementById('c-region'),
         cType: document.getElementById('c-type'),
@@ -654,9 +725,19 @@
         cSaison: document.getElementById('c-saison'),
         cKeyword: document.getElementById('c-keyword'),
         cCta: document.getElementById('c-cta'),
+        cUrls: document.getElementById('c-urls'),
         cNotes: document.getElementById('c-notes'),
+        optFirecrawl: document.getElementById('opt-firecrawl'),
+        optMarketing: document.getElementById('opt-marketing'),
+        optGeo: document.getElementById('opt-geo'),
+        optMedias: document.getElementById('opt-medias'),
         oRef: document.getElementById('o-ref'),
+        oKeyword: document.getElementById('o-keyword'),
         oNotes: document.getElementById('o-notes'),
+        mSujet: document.getElementById('m-sujet'),
+        mRegion: document.getElementById('m-region'),
+        mStyle: document.getElementById('m-style'),
+        mNotes: document.getElementById('m-notes'),
         promptPreview: document.getElementById('prompt-preview'),
         btnSendCurrent: document.getElementById('btn-send-current'),
         btnSendNew: document.getElementById('btn-send-new'),
@@ -722,22 +803,30 @@
       }
 
       function setMode(mode) {
-        currentMode = mode === 'optimisation' ? 'optimisation' : 'creation';
-        const isCreation = currentMode === 'creation';
-        els.tabCreation.classList.toggle('active', isCreation);
-        els.tabCreation.setAttribute('aria-selected', String(isCreation));
-        els.tabOptimisation.classList.toggle('active', !isCreation);
-        els.tabOptimisation.setAttribute('aria-selected', String(!isCreation));
-        els.panelCreation.classList.toggle('hidden', !isCreation);
-        els.panelOptimisation.classList.toggle('hidden', isCreation);
+        currentMode = mode === 'optimisation' || mode === 'medias' ? mode : 'creation';
+        els.tabCreation.classList.toggle('active', currentMode === 'creation');
+        els.tabCreation.setAttribute('aria-selected', String(currentMode === 'creation'));
+        els.tabOptimisation.classList.toggle('active', currentMode === 'optimisation');
+        els.tabOptimisation.setAttribute('aria-selected', String(currentMode === 'optimisation'));
+        els.tabMedias.classList.toggle('active', currentMode === 'medias');
+        els.tabMedias.setAttribute('aria-selected', String(currentMode === 'medias'));
+
+        els.panelCreation.classList.toggle('hidden', currentMode !== 'creation');
+        els.panelOptimisation.classList.toggle('hidden', currentMode !== 'optimisation');
+        els.panelMedias.classList.toggle('hidden', currentMode !== 'medias');
+        els.methodBar.classList.toggle('hidden', currentMode === 'medias');
         rebuildPrompt();
       }
 
       function rebuildPrompt() {
+        const isNlp4 = els.workflowMode.value === 'nlp4';
+
         if (currentMode === 'creation') {
           const sujet = els.cSujet.value.trim() || '[Préciser le sujet de l’article]';
+          const cmd = isNlp4 ? '/okooltrip-seo-nlp' : '/rediger-article';
           const lines = [
-            '/rediger-article',
+            cmd,
+            'Mode : CRÉATION',
             `Sujet : ${sujet}`,
             `Région : ${els.cRegion.value}`,
             `Format : ${els.cType.value}`,
@@ -746,30 +835,74 @@
           if (els.cSaison.value.trim()) lines.push(`Période / saison : ${els.cSaison.value.trim()}`);
           if (els.cKeyword.value.trim()) lines.push(`Mot-clé SEO principal : ${els.cKeyword.value.trim()}`);
           lines.push(`Maillage / CTA OkoolTrip : ${els.cCta.value}`);
+
+          const modules = [];
+          if (els.optFirecrawl.checked) {
+            modules.push(
+              els.cUrls.value.trim()
+                ? `Analyse concurrentielle Firecrawl sur : ${els.cUrls.value.trim()}`
+                : 'Analyse SERP Top 3 concurrents via Firecrawl (recherche auto)'
+            );
+          }
+          if (els.optMarketing.checked) modules.push('Données réelles GSC / Google Ads / Bing via marketing-mcp (si connecté)');
+          if (els.optGeo.checked) modules.push('Couche GEO (citabilité IA, fan-out, FAQ JSON-LD) + Score E-E-A-T /100');
+          if (els.optMedias.checked) modules.push('En fin de rédaction, proposer / générer les visuels (images + vidéo courte) via /medias-article');
+          if (modules.length) {
+            lines.push('Modules activés :');
+            modules.forEach((m) => lines.push(`- ${m}`));
+          }
           if (els.cNotes.value.trim()) lines.push(`Consignes terrain : ${els.cNotes.value.trim()}`);
           lines.push(
-            'Exigences : applique la ligne éditoriale OkoolTrip (ton Teranga, prix en FCFA + ≈ €, plan SEO, FAQ) puis enregistre le brouillon via le serveur MCP redaction.okooltrip.sn.'
+            isNlp4
+              ? 'Respecte la validation à chaque étape (0 → 4), applique la ligne Teranga (FCFA + ≈ €) et enregistre le brouillon final via le serveur MCP redaction.okooltrip.sn.'
+              : 'Applique la ligne éditoriale OkoolTrip (ton Teranga, FCFA + ≈ €, GEO, E-E-A-T /100, FAQ JSON-LD) puis enregistre le brouillon via le serveur MCP redaction.okooltrip.sn.'
           );
           els.promptPreview.value = lines.join('\n');
-        } else {
-          const ref = els.oRef.value.trim() || '[Coller le titre, le slug ou le brouillon à optimiser]';
+          return;
+        }
+
+        if (currentMode === 'optimisation') {
+          const ref = els.oRef.value.trim() || '[Indiquer l’URL, le slug MCP ou coller le brouillon à optimiser]';
+          const cmd = isNlp4 ? '/okooltrip-seo-nlp' : '/relire-article';
           const axes = Array.from(document.querySelectorAll('.o-check:checked')).map((c) => c.value);
           const lines = [
-            '/relire-article',
-            `Brouillon à optimiser : ${ref}`,
+            cmd,
+            'Mode : OPTIMISATION',
+            `Contenu OkoolTrip à optimiser : ${ref}`,
           ];
+          if (els.oKeyword.value.trim()) lines.push(`Mot-clé / concurrents : ${els.oKeyword.value.trim()}`);
           if (axes.length) {
             lines.push('Axes prioritaires :');
             axes.forEach((a) => lines.push(`- ${a}`));
           }
-          if (els.oNotes.value.trim()) {
-            lines.push(`Consignes complémentaires : ${els.oNotes.value.trim()}`);
-          }
+          if (els.oNotes.value.trim()) lines.push(`Consignes complémentaires : ${els.oNotes.value.trim()}`);
           lines.push(
-            'Propose d’abord le diagnostic éditorial + SEO puis la version améliorée, et synchronise le brouillon via le serveur MCP redaction.okooltrip.sn après validation.'
+            isNlp4
+              ? 'Respecte la méthode en 4 étapes validées (Firecrawl Top 3, scorecard /75, E-E-A-T /100 avant/après, réécriture GEO) puis mets à jour le brouillon via MCP redaction.okooltrip.sn.'
+              : 'Produis le diagnostic (/75 + E-E-A-T /100), la réécriture optimisée GEO/Teranga, puis synchronise le brouillon via MCP redaction.okooltrip.sn après validation.'
           );
           els.promptPreview.value = lines.join('\n');
+          return;
         }
+
+        // MEDIAS
+        const sujet = els.mSujet.value.trim() || '[Préciser l’article ou la scène sénégalaise à illustrer]';
+        const items = Array.from(document.querySelectorAll('.m-check:checked')).map((c) => c.value);
+        const lines = [
+          '/medias-article',
+          `Sujet / Article : ${sujet}`,
+          `Région / Décor : ${els.mRegion.value}`,
+          `Direction artistique : ${els.mStyle.value}`,
+        ];
+        if (items.length) {
+          lines.push('Médias à générer à la demande :');
+          items.forEach((it) => lines.push(`- ${it}`));
+        }
+        if (els.mNotes.value.trim()) lines.push(`Consignes visuelles : ${els.mNotes.value.trim()}`);
+        lines.push(
+          'Fournis pour chaque image le fichier généré, le nom de fichier SEO, la balise alt (80-125 car.) et la légende ; pour la vidéo, produis le storyboard + script FR et lance la génération via gemini-api/Veo si connecté.'
+        );
+        els.promptPreview.value = lines.join('\n');
       }
 
       function renderHistory() {
@@ -790,8 +923,10 @@
           title.textContent = item.titre || 'Brief OkoolTrip';
 
           const badge = document.createElement('span');
-          badge.className = 'pill' + (item.mode === 'optimisation' ? ' warn' : '');
-          badge.textContent = item.mode === 'optimisation' ? 'Optimisation' : 'Création';
+          const modeClass = item.mode === 'optimisation' ? ' warn' : item.mode === 'medias' ? ' media' : '';
+          badge.className = 'pill' + modeClass;
+          badge.textContent =
+            item.mode === 'optimisation' ? 'Optimisation' : item.mode === 'medias' ? 'Médias' : 'Création';
           badge.style.fontSize = '11px';
           badge.style.padding = '2px 8px';
 
@@ -813,6 +948,7 @@
           loadBtn.onclick = () => {
             setMode(item.mode);
             if (item.payload && typeof item.payload === 'object') {
+              if (item.payload.workflowMode) els.workflowMode.value = item.payload.workflowMode;
               if (item.mode === 'creation') {
                 if (item.payload.sujet !== undefined) els.cSujet.value = item.payload.sujet;
                 if (item.payload.region) els.cRegion.value = item.payload.region;
@@ -821,10 +957,17 @@
                 if (item.payload.saison !== undefined) els.cSaison.value = item.payload.saison;
                 if (item.payload.keyword !== undefined) els.cKeyword.value = item.payload.keyword;
                 if (item.payload.cta) els.cCta.value = item.payload.cta;
+                if (item.payload.urls !== undefined) els.cUrls.value = item.payload.urls;
                 if (item.payload.notes !== undefined) els.cNotes.value = item.payload.notes;
-              } else {
+              } else if (item.mode === 'optimisation') {
                 if (item.payload.ref !== undefined) els.oRef.value = item.payload.ref;
+                if (item.payload.keyword !== undefined) els.oKeyword.value = item.payload.keyword;
                 if (item.payload.notes !== undefined) els.oNotes.value = item.payload.notes;
+              } else {
+                if (item.payload.sujet !== undefined) els.mSujet.value = item.payload.sujet;
+                if (item.payload.region) els.mRegion.value = item.payload.region;
+                if (item.payload.style) els.mStyle.value = item.payload.style;
+                if (item.payload.notes !== undefined) els.mNotes.value = item.payload.notes;
               }
             }
             if (item.prompt) els.promptPreview.value = item.prompt;
@@ -871,46 +1014,56 @@
             historyItems = res.structuredContent.history;
             renderHistory();
           }
-        } catch {
-          // Ignore when opened standalone outside host
-        }
+        } catch {}
       }
 
       async function saveCurrentBrief() {
         const prompt = els.promptPreview.value.trim();
         if (!prompt) return;
-        const titre =
-          currentMode === 'creation'
-            ? els.cSujet.value.trim() || `Création — ${els.cRegion.value}`
-            : (els.oRef.value.trim().split('\n')[0] || 'Optimisation article').slice(0, 80);
-        const payload =
-          currentMode === 'creation'
-            ? {
-                sujet: els.cSujet.value,
-                region: els.cRegion.value,
-                type: els.cType.value,
-                audience: els.cAudience.value,
-                saison: els.cSaison.value,
-                keyword: els.cKeyword.value,
-                cta: els.cCta.value,
-                notes: els.cNotes.value,
-              }
-            : {
-                ref: els.oRef.value,
-                notes: els.oNotes.value,
-              };
+        let titre = 'Brief OkoolTrip';
+        let region = '';
+        let payload = { workflowMode: els.workflowMode.value };
+
+        if (currentMode === 'creation') {
+          titre = els.cSujet.value.trim() || `Création — ${els.cRegion.value}`;
+          region = els.cRegion.value;
+          payload = {
+            ...payload,
+            sujet: els.cSujet.value,
+            region: els.cRegion.value,
+            type: els.cType.value,
+            audience: els.cAudience.value,
+            saison: els.cSaison.value,
+            keyword: els.cKeyword.value,
+            cta: els.cCta.value,
+            urls: els.cUrls.value,
+            notes: els.cNotes.value,
+          };
+        } else if (currentMode === 'optimisation') {
+          titre = (els.oRef.value.trim().split('\n')[0] || 'Optimisation article').slice(0, 80);
+          payload = {
+            ...payload,
+            ref: els.oRef.value,
+            keyword: els.oKeyword.value,
+            notes: els.oNotes.value,
+          };
+        } else {
+          titre = els.mSujet.value.trim() || `Médias — ${els.mRegion.value}`;
+          region = els.mRegion.value;
+          payload = {
+            sujet: els.mSujet.value,
+            region: els.mRegion.value,
+            style: els.mStyle.value,
+            notes: els.mNotes.value,
+          };
+        }
+
         try {
           const res = await rpcRequest('tools/call', {
             name: 'atelier_historique',
             arguments: {
               action: 'save',
-              item: {
-                mode: currentMode,
-                titre,
-                region: currentMode === 'creation' ? els.cRegion.value : '',
-                prompt,
-                payload,
-              },
+              item: { mode: currentMode, titre, region, prompt, payload },
             },
           });
           if (res?.structuredContent?.history) {
@@ -926,14 +1079,9 @@
       async function sendToConversation(targetNew) {
         const text = els.promptPreview.value.trim();
         if (!text) return;
-        const params = {
-          role: 'user',
-          content: { type: 'text', text },
-        };
+        const params = { role: 'user', content: { type: 'text', text } };
         if (targetNew) {
-          params._meta = {
-            'com.google.antigravity/message': { target: 'new' },
-          };
+          params._meta = { 'com.google.antigravity/message': { target: 'new' } };
         }
         try {
           await rpcRequest('ui/message', params);
@@ -942,7 +1090,7 @@
               ? 'Nouvelle conversation Workshop lancée !'
               : 'Brief envoyé dans la conversation active !'
           );
-        } catch (err) {
+        } catch {
           setStatus('Envoi direct non disponible dans cette vue : utilisez « Copier le prompt ».');
         }
       }
@@ -963,24 +1111,22 @@
         }
       }
 
-      // Wire events
       els.tabCreation.addEventListener('click', () => setMode('creation'));
       els.tabOptimisation.addEventListener('click', () => setMode('optimisation'));
+      els.tabMedias.addEventListener('click', () => setMode('medias'));
+      els.workflowMode.addEventListener('change', rebuildPrompt);
 
       [
-        els.cSujet,
-        els.cRegion,
-        els.cType,
-        els.cAudience,
-        els.cSaison,
-        els.cKeyword,
-        els.cCta,
-        els.cNotes,
-        els.oRef,
-        els.oNotes,
+        els.cSujet, els.cRegion, els.cType, els.cAudience, els.cSaison,
+        els.cKeyword, els.cCta, els.cUrls, els.cNotes,
+        els.oRef, els.oKeyword, els.oNotes,
+        els.mSujet, els.mRegion, els.mStyle, els.mNotes,
       ].forEach((el) => el.addEventListener('input', rebuildPrompt));
 
-      document.querySelectorAll('.o-check').forEach((c) => c.addEventListener('change', rebuildPrompt));
+      [els.optFirecrawl, els.optMarketing, els.optGeo, els.optMedias].forEach((el) =>
+        el.addEventListener('change', rebuildPrompt)
+      );
+      document.querySelectorAll('.o-check, .m-check').forEach((c) => c.addEventListener('change', rebuildPrompt));
 
       const creationPresets = {
         destination: {
@@ -1009,7 +1155,7 @@
         },
         gastronomie: {
           sujet: 'Où manger un vrai thiéboudienne et des fruits de mer frais à Dakar',
-          region: 'Dakar',
+          region: 'Dakar & Gorée',
           type: 'Gastronomie & bonnes adresses',
           saison: "Toute l'année",
           keyword: 'meilleurs restaurants dakar thiéboudienne',
@@ -1043,11 +1189,31 @@
         btn.addEventListener('click', () => {
           const mode = btn.dataset.opt;
           if (mode === 'seo') {
-            els.oNotes.value = 'Optimiser le H1, la méta-description (140-160 car.), le maillage H2/H3 et la FAQ pour capter la position zéro.';
+            els.oNotes.value = 'Scraper le Top 3 avec Firecrawl, comparer sur les 15 critères (/75) et optimiser H1, méta-description, H2/H3 et maillage interne.';
+          } else if (mode === 'geo') {
+            els.oNotes.value = 'Maximiser la citabilité IA (intro réponse d’abord, blocs autonomes, FAQ JSON-LD) et passer le score E-E-A-T au-dessus de 80/100 sans inventer de preuve.';
           } else if (mode === 'teranga') {
-            els.oNotes.value = 'Supprimer toutes les formulations génériques IA, renforcer les repères concrets sur place et la mise en valeur des acteurs locaux.';
+            els.oNotes.value = 'Supprimer toutes les formulations génériques IA, renforcer les repères concrets Sénégal et la valorisation des acteurs locaux.';
           } else if (mode === 'prix') {
-            els.oNotes.value = 'Vérifier chaque montant en FCFA avec son équivalent ≈ €, ajouter un tableau récapitulatif budget et 4 questions FAQ.';
+            els.oNotes.value = 'Vérifier chaque montant en FCFA avec son équivalent ≈ €, ajouter un tableau récapitulatif budget et 5 questions FAQ.';
+          }
+          rebuildPrompt();
+        });
+      });
+
+      document.querySelectorAll('[data-media]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const kind = btn.dataset.media;
+          const checks = Array.from(document.querySelectorAll('.m-check'));
+          if (kind === 'cover') {
+            checks.forEach((c, idx) => { c.checked = idx === 0 || idx === 1; });
+            els.mNotes.value = 'Créer 1 couverture 16:9 + 2 illustrations 4:3, sans texte incrusté, avec noms de fichiers SEO et attributs alt.';
+          } else if (kind === 'reel') {
+            checks.forEach((c, idx) => { c.checked = idx === 3; });
+            els.mNotes.value = 'Reel 9:16 dynamique (12 s), accroche immédiate, storyboard 4 plans, voix-off FR Teranga et rendu Veo via gemini-api si connecté.';
+          } else if (kind === 'pack') {
+            checks.forEach((c) => { c.checked = true; });
+            els.mNotes.value = 'Pack éditorial complet : couverture 16:9, illustrations 4:3, visuel social et capsules vidéo courtes.';
           }
           rebuildPrompt();
         });
@@ -1059,7 +1225,6 @@
       els.btnSave.addEventListener('click', saveCurrentBrief);
       els.btnRefresh.addEventListener('click', loadHistory);
 
-      // Listen for Host JSON-RPC messages
       window.addEventListener('message', (event) => {
         const msg = event.data;
         if (!msg || typeof msg !== 'object') return;
@@ -1079,7 +1244,8 @@
           if (args.mode) setMode(args.mode);
           if (args.sujet) {
             if (currentMode === 'creation') els.cSujet.value = args.sujet;
-            else els.oRef.value = args.sujet;
+            else if (currentMode === 'optimisation') els.oRef.value = args.sujet;
+            else els.mSujet.value = args.sujet;
           }
           if (args.region) els.cRegion.value = args.region;
           rebuildPrompt();
@@ -1089,7 +1255,8 @@
             if (sc.mode) setMode(sc.mode);
             if (sc.sujet) {
               if (currentMode === 'creation') els.cSujet.value = sc.sujet;
-              else els.oRef.value = sc.sujet;
+              else if (currentMode === 'optimisation') els.oRef.value = sc.sujet;
+              else els.mSujet.value = sc.sujet;
             }
             if (sc.region) els.cRegion.value = sc.region;
             if (Array.isArray(sc.history)) {
@@ -1101,7 +1268,6 @@
         }
       });
 
-      // Init UI and handshake with Antigravity host
       rebuildPrompt();
       updateSurfaceMode(false);
 
@@ -1109,16 +1275,14 @@
         try {
           const initRes = await rpcRequest('ui/initialize', {
             protocolVersion: '2026-01-26',
-            appInfo: { name: 'okooltrip-workshop', version: '1.1.0' },
+            appInfo: { name: 'okooltrip-workshop', version: '1.2.0' },
             appCapabilities: { availableDisplayModes: ['inline', 'fullscreen'] },
           });
           applyHostContext(initRes?.hostContext);
           updateSurfaceMode(Boolean(initRes?.hostCapabilities?.message));
           rpcNotify('ui/notifications/initialized', {});
           await loadHistory();
-        } catch {
-          // Opened outside MCP Apps host
-        }
+        } catch {}
       })();
     })();
   </script>

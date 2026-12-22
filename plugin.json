@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "okooltrip-redaction",
   "displayName": "OkoolTrip Rédaction",
-  "version": "1.1.0",
-  "description": "Atelier éditorial OkoolTrip (création & optimisation d'articles sur le Sénégal) avec serveur MCP, interface visuelle et agent dédié.",
+  "version": "1.2.0",
+  "description": "Atelier éditorial OkoolTrip : méthode NLP/SEO/GEO/E-E-A-T, analyse Firecrawl, images & vidéos à la demande et brouillons MCP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Ouvre l'Atelier OkoolTrip pour créer un nouvel article de guide de voyage",
-    "Propose un plan SEO complet pour un article sur la Casamance puis crée le brouillon dans OkoolTrip",
-    "Relis et optimise un brouillon d'article OkoolTrip selon la ligne éditoriale Teranga"
+    "Lance la méthode complète NLP/SEO/GEO (Firecrawl + E-E-A-T) pour créer un article OkoolTrip",
+    "Audite et optimise un brouillon OkoolTrip (scorecard /75, E-E-A-T /100, GEO) puis mets-le à jour via MCP",
+    "Génère la couverture image 16:9 et un storyboard vidéo Reel pour un article sur la Casamance"
   ],
   "author": {
     "name": "OkoolTrip",
@@ -23,6 +23,10 @@
     "voyage",
     "redaction",
     "seo",
+    "geo",
+    "nlp",
+    "eeat",
+    "firecrawl",
     "articles",
     "tourisme",
     "teranga"
