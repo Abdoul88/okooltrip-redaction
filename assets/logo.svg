@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="OkoolTrip Rédaction">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="24" x2="232" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="128" y1="48" x2="128" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square badge with ~10% transparent outer padding -->
+  <rect x="24" y="24" width="208" height="208" rx="44" fill="url(#bg)"/>
+  <!-- Subtle compass ring -->
+  <circle cx="128" cy="128" r="74" fill="none" stroke="#FDE68A" stroke-opacity="0.28" stroke-width="3"/>
+  <!-- Cardinal compass ticks -->
+  <path d="M128 46v12M128 198v12M46 128h12M198 128h12" stroke="#FDE68A" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round"/>
+  <!-- Stylized fountain pen nib / compass arrow pointing upward -->
+  <path d="M128 62 L166 134 L145 186 L111 186 L90 134 Z" fill="url(#sun)"/>
+  <!-- Inner nib slit and breather hole -->
+  <path d="M128 62 L128 126" stroke="#064E3B" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="128" cy="136" r="10" fill="#064E3B"/>
+  <!-- Base bar of nib -->
+  <rect x="106" y="180" width="44" height="14" rx="7" fill="#FEF3C7"/>
+</svg>
