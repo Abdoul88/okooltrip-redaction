@@ -125,18 +125,18 @@ cover_image_alt: "Marco et son accompagnateur sénégalais souriants dans une pi
 <h2 id="lac-rose" style="color:#F24F1C;">Le Lac Rose – Mon Paris-Dakar 2.0 !</h2>
 <p>À une trentaine de kilomètres de Dakar, direction le célèbre <strong>Lac Rose</strong>, également appelé lac Retba. Séparé de l'Atlantique par un cordon de dunes, ce lac doit sa coloration rosée à des micro-organismes qui évoluent dans un environnement particulièrement salé, aux nuances changeantes selon la lumière et le vent. Les petites embarcations, les amas de sel et les dunes composent un décor insolite, tandis que l'exploitation artisanale du sel témoigne du savoir-faire et du travail exigeant des habitants.</p>
 
-<figure style="margin:22px 0;">
-  <img src="https://raw.githubusercontent.com/Abdoul88/okooltrip-redaction/draft/temoignage-marco/drafts/temoignage-marco-voyage-senegal-gambie/marco-pirogue-drapeaux-lac-rose-senegal.webp" alt="Marco assis sur le bord d'une pirogue traditionnelle au Lac Rose, encadré par deux drapeaux du Sénégal flottant au vent" style="width:100%;max-width:560px;max-height:620px;object-fit:cover;border-radius:10px;display:block;" loading="lazy" />
-  <figcaption style="font-size:13px;color:#6B7280;margin-top:8px;">À bord d'une pirogue aux couleurs du Sénégal lors de ma traversée du lac Retba.</figcaption>
+<figure style="margin:24px auto;max-width:560px;text-align:center;">
+  <img src="https://raw.githubusercontent.com/Abdoul88/okooltrip-redaction/draft/temoignage-marco/drafts/temoignage-marco-voyage-senegal-gambie/marco-pirogue-drapeaux-lac-rose-senegal.webp" alt="Marco assis sur le bord d'une pirogue traditionnelle au Lac Rose, encadré par deux drapeaux du Sénégal flottant au vent" style="width:100%;max-width:560px;max-height:620px;object-fit:cover;border-radius:10px;display:block;margin:0 auto;" loading="lazy" />
+  <figcaption style="font-size:13px;color:#6B7280;margin-top:8px;text-align:center;">À bord d'une pirogue aux couleurs du Sénégal lors de ma traversée du lac Retba.</figcaption>
 </figure>
 
 <p>Mais pour les amateurs d'aventure, le Lac Rose reste surtout associé à l'arrivée mythique du rallye Paris-Dakar. Forcément, je ne pouvais pas quitter les lieux sans me mettre, à ma manière, dans la peau d'un pilote ! C'est donc aux commandes d'un quad que je poursuis mon exploration, entre pistes sablonneuses, dunes et grandes étendues sauvages, avant de longer une magnifique portion de la côte atlantique.</p>
 
 <p>Le moteur qui vibre, le sable qui défile sous les roues, le vent marin, l'océan à perte de vue… Un pur moment d'adrénaline, le tout immortalisé avec mon Insta360. <strong>Bienvenue dans mon Paris-Dakar 2.0 !</strong> Sans classement général ni trophée à l'arrivée, mais avec un plaisir absolument intact et cette formidable sensation de liberté.</p>
 
-<figure style="margin:22px 0;">
-  <img src="https://raw.githubusercontent.com/Abdoul88/okooltrip-redaction/draft/temoignage-marco/drafts/temoignage-marco-voyage-senegal-gambie/marco-piroguier-lac-rose-teranga-senegal.webp" alt="Marco échangeant avec un piroguier sénégalais à bord d'une barque peinte aux couleurs du Sénégal sur le lac Retba" style="width:100%;max-width:560px;max-height:620px;object-fit:cover;border-radius:10px;display:block;" loading="lazy" />
-  <figcaption style="font-size:13px;color:#6B7280;margin-top:8px;">Échange spontané avec le piroguier : la Teranga sénégalaise au fil de l'eau.</figcaption>
+<figure style="margin:24px auto;max-width:560px;text-align:center;">
+  <img src="https://raw.githubusercontent.com/Abdoul88/okooltrip-redaction/draft/temoignage-marco/drafts/temoignage-marco-voyage-senegal-gambie/marco-piroguier-lac-rose-teranga-senegal.webp" alt="Marco échangeant avec un piroguier sénégalais à bord d'une barque peinte aux couleurs du Sénégal sur le lac Retba" style="width:100%;max-width:560px;max-height:620px;object-fit:cover;border-radius:10px;display:block;margin:0 auto;" loading="lazy" />
+  <figcaption style="font-size:13px;color:#6B7280;margin-top:8px;text-align:center;">Échange spontané avec le piroguier : la Teranga sénégalaise au fil de l'eau.</figcaption>
 </figure>
 
 <div style="margin:20px 0 26px;padding:14px 16px;background:#E6F4EF;border:1px solid #D3EAE1;border-left:4px solid #0F7B5F;border-radius:0 12px 12px 0;font-size:14.5px;">
@@ -205,9 +205,9 @@ cover_image_alt: "Marco et son accompagnateur sénégalais souriants dans une pi
 
 <p>À quelques minutes en pirogue du continent, je rejoins ensuite la petite <strong>île de Ngor</strong>. En un instant, l'effervescence dakaroise laisse place à des ruelles tranquilles, des maisons colorées, des ateliers d'artistes et une atmosphère bohème. Je déambule sans itinéraire précis — c'est souvent ainsi que je fais mes plus belles découvertes — sur les traces des souvenirs de <strong>France Gall</strong> et de <strong>Daniel Balavoine</strong>, deux figures de la chanson française profondément liées au Sénégal. Avec cette lumière et cette proximité permanente de l'océan, je comprends vite pourquoi ce petit bout d'île a séduit tant d'artistes.</p>
 
-<figure style="margin:22px 0;">
-  <img src="https://raw.githubusercontent.com/Abdoul88/okooltrip-redaction/draft/temoignage-marco/drafts/temoignage-marco-voyage-senegal-gambie/marco-portrait-lac-rose-retba-senegal.webp" alt="Portrait de Marco en chemise blanche face aux eaux salées du Lac Rose au Sénégal avec un récolteur de sel à l'horizon" style="width:100%;max-width:560px;max-height:620px;object-fit:cover;border-radius:10px;display:block;" loading="lazy" />
-  <figcaption style="font-size:13px;color:#6B7280;margin-top:8px;">« Des souvenirs plein la tête, des images plein les cartes mémoire et quelques grains de sable en souvenir. »</figcaption>
+<figure style="margin:24px auto;max-width:560px;text-align:center;">
+  <img src="https://raw.githubusercontent.com/Abdoul88/okooltrip-redaction/draft/temoignage-marco/drafts/temoignage-marco-voyage-senegal-gambie/marco-portrait-lac-rose-retba-senegal.webp" alt="Portrait de Marco en chemise blanche face aux eaux salées du Lac Rose au Sénégal avec un récolteur de sel à l'horizon" style="width:100%;max-width:560px;max-height:620px;object-fit:cover;border-radius:10px;display:block;margin:0 auto;" loading="lazy" />
+  <figcaption style="font-size:13px;color:#6B7280;margin-top:8px;text-align:center;">« Des souvenirs plein la tête, des images plein les cartes mémoire et quelques grains de sable en souvenir. »</figcaption>
 </figure>
 
 <h2 id="bilan-marco" style="color:#F24F1C;">Sénégal et Gambie – Bien plus qu'un simple voyage</h2>
